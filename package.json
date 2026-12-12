@@ -1,7 +1,7 @@
 {
   "name": "worldscript-aigc-studio",
   "version": "1.0.0",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "private": true,
   "description": "WorldScript-AIGC-Studio（我思 · 江山如话 · The World, The Word.）— Domestic-model-first, ultra-low-cost, extensible AIGC video production studio (CLI + Web UI)",
   "type": "module",
