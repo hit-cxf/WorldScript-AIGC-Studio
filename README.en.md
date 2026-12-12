@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/Node-%3E%3D20-4ea88d?style=flat-square&logo=node.js&logoColor=white" alt="Node >= 20" />
   <img src="https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Qwen4--Max-%240.93%20%2F%201080p-e04f3e?style=flat-square" alt="Qwen4-Max $0.93/1080p" />
-  <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/tag/demos-v1.0"><img src="https://img.shields.io/badge/Demos-v1.0%20(7%20Videos)-1f2430?style=flat-square&logo=github" alt="Demos v1.0" /></a>
+  <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/"><img src="https://img.shields.io/badge/Demo_Theater-7_HD_Films_(Online)-1f2430?style=flat-square&logo=githubpages&logoColor=d4a853" alt="Online Demo Theater" /></a>
 </p>
 
 <p align="center">
@@ -35,7 +35,7 @@ Built on **`@earendil-works/pi-agent-core` + `@earendil-works/pi-ai`**, WorldScr
 
 ## 🎬 Demo Showcase
 
-> This showcase mirrors the exact **Web Studio Home Page** layout. Click any animated preview GIF or watch link below to stream or download the full **1080p MP4** via GitHub Release [`demos-v1.0`](https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/tag/demos-v1.0).
+> This showcase mirrors the exact **Web Studio Home Page** layout. Click any animated preview GIF to stream the full **1080p HD film with sound** directly inside the **[WorldScript Online Demo Theater](https://hit-cxf.github.io/WorldScript-AIGC-Studio/)** — native HTML5 inline streaming with **zero file download**.
 
 ### Row 1: Papercraft Remix · 立体书混剪 &nbsp;<sub>`Flagship Pipeline · Ready` · `3D Pop-Up Book × Chronicle Remix`</sub>
 
@@ -44,34 +44,31 @@ Built on **`@earendil-works/pi-agent-core` + `@earendil-works/pi-ai`**, WorldScr
 <table>
   <tr>
     <td width="33.3%" valign="top">
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_papercraft_xufeilina_16x9.mp4">
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=xufeilina" title="Stream Full 1080p Online — No Download">
         <img src="brand/demos/preview_xufeilina.gif" alt="Until We Meet Again — Xu Fei & Li Na Papercraft Chronicle" width="100%" />
       </a>
       <br/>
       <strong>Until We Meet Again · Xu Fei &amp; Li Na</strong><br/>
       <sub>2006 Changsha Stage → 15 Years Apart → 2026 Plateau Reunion</sub><br/>
-      <sub><code>Torn Cardstock · Duo Paper Dolls</code> &nbsp;<code>01:45</code> &nbsp;<code>16:9 / 9:16</code></sub><br/><br/>
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_papercraft_xufeilina_16x9.mp4"><strong>▶ Watch Full 1080p Video</strong></a>
+      <sub><code>Torn Cardstock · Duo Paper Dolls</code> &nbsp;<code>01:45</code> &nbsp;<code>16:9 / 9:16</code></sub>
     </td>
     <td width="33.3%" valign="top">
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_papercraft_sudongpo_16x9.mp4">
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=sudongpo" title="Stream Full 1080p Online — No Download">
         <img src="brand/demos/preview_sudongpo.gif" alt="The Life of Su Dongpo — Song Blue-Green Landscape Scroll" width="100%" />
       </a>
       <br/>
       <strong>The Life of Su Dongpo</strong><br/>
       <sub>Meishan · Bianjing · Red Cliffs · Huizhou · Danzhou</sub><br/>
-      <sub><code>Song Blue-Green · Scholar Scroll</code> &nbsp;<code>02:18</code> &nbsp;<code>16:9 / 9:16</code></sub><br/><br/>
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_papercraft_sudongpo_16x9.mp4"><strong>▶ Watch Full 1080p Video</strong></a>
+      <sub><code>Song Blue-Green · Scholar Scroll</code> &nbsp;<code>02:18</code> &nbsp;<code>16:9 / 9:16</code></sub>
     </td>
     <td width="33.3%" valign="top">
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_papercraft_yanshu_16x9.mp4">
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=yanshu" title="Stream Full 1080p Online — No Download">
         <img src="brand/demos/preview_yanshu.gif" alt="Chancellor of Peace — Yan Shu Mud-Gold Song Scroll" width="100%" />
       </a>
       <br/>
       <strong>Chancellor of Peace · Yan Shu</strong><br/>
       <sub>Northern Song Grand Chancellor · 4-Rank Robe Progression</sub><br/>
-      <sub><code>Song Mud-Gold · Imperial Scroll</code> &nbsp;<code>02:59</code> &nbsp;<code>16:9 / 9:16</code></sub><br/><br/>
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_papercraft_yanshu_16x9.mp4"><strong>▶ Watch Full 1080p Video</strong></a>
+      <sub><code>Song Mud-Gold · Imperial Scroll</code> &nbsp;<code>02:59</code> &nbsp;<code>16:9 / 9:16</code></sub>
     </td>
   </tr>
 </table>
@@ -83,27 +80,59 @@ Built on **`@earendil-works/pi-agent-core` + `@earendil-works/pi-ai`**, WorldScr
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_chatmv_midnight_9x16.mp4">
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=chatmv" title="Stream Full 1080p Online — No Download">
         <img src="brand/demos/preview_chatmv_midnight.gif" alt="Chat-MV — Client at 2 AM: Give Me Colorful Black" width="100%" />
       </a>
       <br/>
       <strong>Chat-MV — Client at 2 AM: "Give Me Colorful Black"</strong><br/>
       <sub>Millisecond vocal-to-bubble alignment · Retina WeChat UI · Curated memes &amp; kinetic camera</sub><br/>
-      <sub><code>9:16 Vertical</code> &nbsp;<code>Beat-Synced Singing Chat UI</code> &nbsp;<code>02:04</code> &nbsp;<code>Coming Soon</code></sub><br/><br/>
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_chatmv_midnight_9x16.mp4"><strong>▶ Watch Full 1080p Video (9:16 Vertical)</strong></a>
+      <sub><code>9:16 Vertical</code> &nbsp;<code>Beat-Synced Singing Chat UI</code> &nbsp;<code>02:04</code> &nbsp;<code>Coming Soon</code></sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_vox_hsr_16x9.mp4">
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=vox" title="Stream Full 1080p Online — No Download">
         <img src="brand/demos/preview_vox_hsr.gif" alt="Vox-Archive — China High-Speed Rail vs. UK HS2" width="100%" />
       </a>
       <br/>
       <strong>Vox-Archive — China HSR vs. UK HS2 Timeline</strong><br/>
       <sub>Vintage newspaper clippings · Highlighter overlays · Dual-network map evolution &amp; 1:1 true scale</sub><br/>
-      <sub><code>16:9 Landscape</code> &nbsp;<code>Vintage Print · Data Map Explainer</code> &nbsp;<code>02:24</code> &nbsp;<code>Coming Soon</code></sub><br/><br/>
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_vox_hsr_16x9.mp4"><strong>▶ Watch Full 1080p Video</strong></a>
+      <sub><code>16:9 Landscape</code> &nbsp;<code>Vintage Print · Data Map Explainer</code> &nbsp;<code>02:24</code> &nbsp;<code>Coming Soon</code></sub>
     </td>
   </tr>
 </table>
+
+<details>
+<summary><strong>🎬 Expand Full-Length Demo Videos (7 Complete HD Films — Stream Online, No Download)</strong></summary>
+
+#### 1. Papercraft Remix · 立体书混剪 (Flagship Pipeline · 3 Films)
+
+| Film | Synopsis &amp; Style | Duration / Aspect | Online Playback |
+| :--- | :--- | :---: | :---: |
+| **Until We Meet Again · Xu Fei &amp; Li Na** | 2006 Changsha Stage → 15 Years Apart → 2026 Plateau Reunion · Torn Cardstock / Duo Paper Dolls | `01:45` · `16:9` | [**▶ Watch Full Video Online**](https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=xufeilina) |
+| **The Life of Su Dongpo** | Meishan · Bianjing · Red Cliffs · Huizhou · Danzhou · Song Blue-Green Scholar Scroll | `02:18` · `16:9` | [**▶ Watch Full Video Online**](https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=sudongpo) |
+| **Chancellor of Peace · Yan Shu** | Northern Song Grand Chancellor · 4-Rank Robe Progression · Song Mud-Gold Imperial Scroll | `02:59` · `16:9` | [**▶ Watch Full Video Online**](https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=yanshu) |
+
+#### 2. Domestic `qwen4-max` Autonomous Outputs (Real End-to-End Runs · 2 Films)
+
+| Film | Autonomous Telemetry &amp; Highlights | Duration / Cost | Online Playback |
+| :--- | :--- | :---: | :---: |
+| **Fan Zhongyan · Benevolent Statesman** | `qwen4-max` Run 1b + Surgical Edit · `58m11s` wall-clock · 4 CCTV clips · `-16.12 LUFS` | `01:32` · `¥9.17 ($1.27)` | [**▶ Watch Full Video Online**](https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=fanzhongyan) |
+| **Ouyang Xiu · The Old Drunkard's Pavilion** | `qwen4-max` Run 2 Optimized · `28m27s` (2.05× faster) · `87.1%` cache hit · single-pass render | `01:12` · `¥6.69 ($0.93)` | [**▶ Watch Full Video Online**](https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=ouyangxiu) |
+
+#### 3. Chat-MV · 对话体 MV (Extensible Pipeline · 1 Film)
+
+| Film | Synopsis &amp; Style | Duration / Aspect | Online Playback |
+| :--- | :--- | :---: | :---: |
+| **Client at 2 AM: "Give Me Colorful Black"** | Millisecond vocal-to-bubble alignment · Retina WeChat UI · Curated memes &amp; kinetic camera | `02:04` · `9:16` | [**▶ Watch Full Video Online**](https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=chatmv) |
+
+#### 4. Vox-Archive · 档案风解说 (Extensible Pipeline · 1 Film)
+
+| Film | Synopsis &amp; Style | Duration / Aspect | Online Playback |
+| :--- | :--- | :---: | :---: |
+| **China HSR vs. UK HS2 Timeline** | Vintage newspaper clippings · Highlighter overlays · Dual-network 1:1 true-scale map evolution | `02:24` · `16:9` | [**▶ Watch Full Video Online**](https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=vox) |
+
+> 💡 **Streaming Note**: GitHub Markdown only renders inline `<video>` players for web-uploaded `user-attachments` assets, whereas direct external MP4 links force browser file downloads. All 7 full-length 1080p films are therefore streamed inline with full Range seeking and zero downloads via our **[WorldScript GitHub Pages Demo Theater](https://hit-cxf.github.io/WorldScript-AIGC-Studio/)** (maintainers can also optionally drop GitHub `user-attachments` video links right inside each item above).
+
+</details>
 
 ---
 
@@ -114,24 +143,24 @@ Driven strictly by **Alibaba DashScope domestic models** (`qwen4-max` orchestrat
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_qwen4max_fanzhongyan_16x9.mp4">
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=fanzhongyan" title="Stream Full 1080p Online — No Download">
         <img src="brand/demos/preview_qwen_fanzhongyan.gif" alt="Fan Zhongyan — Qwen4-Max Run 1b Benchmark Output" width="100%" />
       </a>
       <br/>
       <strong>Fan Zhongyan · Benevolent Statesman</strong> &nbsp;<sub><code>qwen4-max Run 1b + Surgical Edit</code></sub><br/>
       <sub>Yingtian Academy → Frontier Citadel → Yueyang Tower · 4 CCTV clips · Zero logos/subs</sub><br/>
       <sub><code>01:32</code> &nbsp;<code>58m11s</code> &nbsp;<code>¥9.17 ($1.27)</code> &nbsp;<code>-16.12 LUFS</code> &nbsp;<code>Surgical Edit: 3m40s · ¥2.54</code></sub><br/><br/>
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_qwen4max_fanzhongyan_16x9.mp4"><strong>▶ Watch Full 1080p Video</strong></a>
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=fanzhongyan"><strong>▶ Watch Full Video Online (No Download)</strong></a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_qwen4max_ouyangxiu_16x9.mp4">
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=ouyangxiu" title="Stream Full 1080p Online — No Download">
         <img src="brand/demos/preview_qwen_ouyangxiu.gif" alt="Ouyang Xiu — Qwen4-Max Run 2 Post-Optimization Output" width="100%" />
       </a>
       <br/>
       <strong>Ouyang Xiu · The Old Drunkard's Pavilion</strong> &nbsp;<sub><code>qwen4-max Run 2 · Post-Optimization</code></sub><br/>
       <sub>Autonomous BGM curation · Single-pass 3D render · 0 doll collisions · 0 logos</sub><br/>
       <sub><code>01:12</code> &nbsp;<strong><code>28m27s</code></strong> &nbsp;<strong><code>¥6.69 ($0.93)</code></strong> &nbsp;<code>-16.23 LUFS</code> &nbsp;<code>87.1% Cache Hit</code></sub><br/><br/>
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_qwen4max_ouyangxiu_16x9.mp4"><strong>▶ Watch Full 1080p Video</strong></a>
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=ouyangxiu"><strong>▶ Watch Full Video Online (No Download)</strong></a>
     </td>
   </tr>
 </table>

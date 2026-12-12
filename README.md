@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/Node-%3E%3D20-4ea88d?style=flat-square&logo=node.js&logoColor=white" alt="Node >= 20" />
   <img src="https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Qwen4--Max-%240.93%20%2F%201080p-e04f3e?style=flat-square" alt="Qwen4-Max $0.93/1080p" />
-  <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/tag/demos-v1.0"><img src="https://img.shields.io/badge/Demos-v1.0%20(7%20Videos)-1f2430?style=flat-square&logo=github" alt="Demos v1.0" /></a>
+  <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/"><img src="https://img.shields.io/badge/Demo_Theater-7_HD_Films_(Online)-1f2430?style=flat-square&logo=githubpages&logoColor=d4a853" alt="Online Demo Theater" /></a>
 </p>
 
 <p align="center">
@@ -35,7 +35,7 @@
 
 ## 🎬 成片案例展映 · Demo Showcase
 
-> 以下展映排版与 **Web Studio 首页**完全一致。点击任意动图或下方链接，即可通过 GitHub Release [`demos-v1.0`](https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/tag/demos-v1.0) 直接观看/下载 **1080p 完整音画成片**。
+> 以下展映排版与 **Web Studio 首页**完全一致。点击任意预览动图，即可在 **[WorldScript 在线影院](https://hit-cxf.github.io/WorldScript-AIGC-Studio/)** 直接流式播放完整 **1080p 有声成片**（原生 HTML5 在线播放，**无需下载文件**）。
 
 ### 第一行：立体书混剪 · Papercraft Remix &nbsp;<sub>`旗舰管线 · 已就绪` · `3D 立体书 × 混剪编年史`</sub>
 
@@ -44,34 +44,31 @@
 <table>
   <tr>
     <td width="33.3%" valign="top">
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_papercraft_xufeilina_16x9.mp4">
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=xufeilina" title="在线观看完整版 · 无需下载">
         <img src="brand/demos/preview_xufeilina.gif" alt="后会友期 · 许飞厉娜立体书编年史" width="100%" />
       </a>
       <br/>
       <strong>《后会友期 · 许飞厉娜》</strong><br/>
       <sub>2006 长沙超女 → 十五年失语 → 2026 高原重逢</sub><br/>
-      <sub><code>现代手撕纸卡 · 双人纸偶</code> &nbsp;<code>01:45</code> &nbsp;<code>16:9 / 9:16</code></sub><br/><br/>
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_papercraft_xufeilina_16x9.mp4"><strong>▶ 观看完整 1080p 视频</strong></a>
+      <sub><code>现代手撕纸卡 · 双人纸偶</code> &nbsp;<code>01:45</code> &nbsp;<code>16:9 / 9:16</code></sub>
     </td>
     <td width="33.3%" valign="top">
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_papercraft_sudongpo_16x9.mp4">
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=sudongpo" title="在线观看完整版 · 无需下载">
         <img src="brand/demos/preview_sudongpo.gif" alt="苏东坡的一生 · 宋画青绿立体长卷" width="100%" />
       </a>
       <br/>
       <strong>《苏东坡的一生》</strong><br/>
       <sub>眉山 · 汴京 · 黄州赤壁 · 惠州 · 儋州</sub><br/>
-      <sub><code>宋画青绿山水 · 文人长卷</code> &nbsp;<code>02:18</code> &nbsp;<code>16:9 / 9:16</code></sub><br/><br/>
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_papercraft_sudongpo_16x9.mp4"><strong>▶ 观看完整 1080p 视频</strong></a>
+      <sub><code>宋画青绿山水 · 文人长卷</code> &nbsp;<code>02:18</code> &nbsp;<code>16:9 / 9:16</code></sub>
     </td>
     <td width="33.3%" valign="top">
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_papercraft_yanshu_16x9.mp4">
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=yanshu" title="在线观看完整版 · 无需下载">
         <img src="brand/demos/preview_yanshu.gif" alt="太平宰相 · 晏殊宋画泥金立体长卷" width="100%" />
       </a>
       <br/>
       <strong>《太平宰相 · 晏殊》</strong><br/>
       <sub>北宋太平宰相 · 四品官服换装 · 步步登高</sub><br/>
-      <sub><code>北宋泥金青绿 · 宫廷长卷</code> &nbsp;<code>02:59</code> &nbsp;<code>16:9 / 9:16</code></sub><br/><br/>
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_papercraft_yanshu_16x9.mp4"><strong>▶ 观看完整 1080p 视频</strong></a>
+      <sub><code>北宋泥金青绿 · 宫廷长卷</code> &nbsp;<code>02:59</code> &nbsp;<code>16:9 / 9:16</code></sub>
     </td>
   </tr>
 </table>
@@ -83,27 +80,59 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_chatmv_midnight_9x16.mp4">
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=chatmv" title="在线观看完整版 · 无需下载">
         <img src="brand/demos/preview_chatmv_midnight.gif" alt="对话体 MV · 甲方凌晨两点（五彩斑斓的黑）" width="100%" />
       </a>
       <br/>
       <strong>对话体 MV · Chat-MV — 《甲方凌晨两点 · 我要五彩斑斓的黑》</strong><br/>
       <sub>AI 原创人声-聊天气泡毫秒级对齐 · Retina 微信聊天 UI · 热梗贴纸与动态运镜</sub><br/>
-      <sub><code>9:16 竖屏</code> &nbsp;<code>微信夜聊 · 卡点气泡唱歌</code> &nbsp;<code>02:04</code> &nbsp;<code>即将接入</code></sub><br/><br/>
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_chatmv_midnight_9x16.mp4"><strong>▶ 观看完整 1080p 视频（9:16 竖屏）</strong></a>
+      <sub><code>9:16 竖屏</code> &nbsp;<code>微信夜聊 · 卡点气泡唱歌</code> &nbsp;<code>02:04</code> &nbsp;<code>即将接入</code></sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_vox_hsr_16x9.mp4">
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=vox" title="在线观看完整版 · 无需下载">
         <img src="brand/demos/preview_vox_hsr.gif" alt="档案风解说 · 中英高铁推演（中国高铁 vs 英国 HS2）" width="100%" />
       </a>
       <br/>
       <strong>档案风解说 · Vox-Archive — 《中英高铁推演 · 中国高铁 vs 英国 HS2》</strong><br/>
       <sub>历史报刊剪报拼贴 · 荧光笔高亮标注 · 中英高铁双线时间轴与 1:1 真实比例地图推演</sub><br/>
-      <sub><code>16:9 横屏</code> &nbsp;<code>复古报刊剪报 · 数据地图推演</code> &nbsp;<code>02:24</code> &nbsp;<code>即将接入</code></sub><br/><br/>
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_vox_hsr_16x9.mp4"><strong>▶ 观看完整 1080p 视频</strong></a>
+      <sub><code>16:9 横屏</code> &nbsp;<code>复古报刊剪报 · 数据地图推演</code> &nbsp;<code>02:24</code> &nbsp;<code>即将接入</code></sub>
     </td>
   </tr>
 </table>
+
+<details>
+<summary><strong>🎬 展开查看全部 7 支完整版 Demo（在线播放，无需下载）</strong></summary>
+
+#### 1. 立体书混剪 · Papercraft Remix（旗舰管线 · 3 支）
+
+| 作品 | 简介与画风规格 | 时长 / 画幅 | 在线观看 |
+| :--- | :--- | :---: | :---: |
+| **《后会友期 · 许飞厉娜》** | 2006 长沙超女 → 十五年失语 → 2026 高原重逢 · 现代手撕纸卡 / 双人纸偶 | `01:45` · `16:9` | [**▶ 在线观看完整版**](https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=xufeilina) |
+| **《苏东坡的一生》** | 眉山 · 汴京 · 黄州赤壁 · 惠州 · 儋州 · 宋画青绿山水 / 文人长卷 | `02:18` · `16:9` | [**▶ 在线观看完整版**](https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=sudongpo) |
+| **《太平宰相 · 晏殊》** | 北宋太平宰相 · 四品官服换装 · 步步登高 · 北宋泥金青绿 / 宫廷长卷 | `02:59` · `16:9` | [**▶ 在线观看完整版**](https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=yanshu) |
+
+#### 2. 国产 `qwen4-max` 实测成片（全自主端到端 · 2 支）
+
+| 作品 | 实测遥测与亮点 | 时长 / 成本 | 在线观看 |
+| :--- | :--- | :---: | :---: |
+| **《千古仁臣 · 范仲淹》** | `qwen4-max` Run 1b + 审片定向精修 · 耗时 `58m11s` · 4 段真实 CCTV 朗诵 · `-16.12 LUFS` | `01:32` · `¥9.17` | [**▶ 在线观看完整版**](https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=fanzhongyan) |
+| **《醉翁千古 · 欧阳修》** | `qwen4-max` Run 2 迭代优化版 · 耗时 `28m27s`（2.05× 提速）· 缓存命中 `87.1%` · 单次渲染 | `01:12` · `¥6.69` | [**▶ 在线观看完整版**](https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=ouyangxiu) |
+
+#### 3. 对话体 MV · Chat-MV（拓展管线 · 1 支）
+
+| 作品 | 简介与画风规格 | 时长 / 画幅 | 在线观看 |
+| :--- | :--- | :---: | :---: |
+| **《甲方凌晨两点 · 我要五彩斑斓的黑》** | AI 原创人声-聊天气泡毫秒级对齐 · Retina 微信夜聊 UI · 热梗贴纸与动态运镜 | `02:04` · `9:16` | [**▶ 在线观看完整版**](https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=chatmv) |
+
+#### 4. 档案风解说 · Vox-Archive（拓展管线 · 1 支）
+
+| 作品 | 简介与画风规格 | 时长 / 画幅 | 在线观看 |
+| :--- | :--- | :---: | :---: |
+| **《中英高铁推演 · 中国高铁 vs 英国 HS2》** | 历史报刊剪报拼贴 · 荧光笔高亮标注 · 中英高铁双线时间轴与 1:1 真实比例地图推演 | `02:24` · `16:9` | [**▶ 在线观看完整版**](https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=vox) |
+
+> 💡 **播放说明**：GitHub Markdown 仅允许在页面内嵌播放通过网页编辑器上传的 `user-attachments` 视频，外部 MP4 直链会触发浏览器强制下载。因此本仓库通过 **[WorldScript GitHub Pages 在线影院](https://hit-cxf.github.io/WorldScript-AIGC-Studio/)** 提供全 7 支 1080p 成片的原生 HTML5 流式在线播放（支持进度条任意拖拽与 9:16 竖屏影院框，绝不触发文件下载）；维护者也可按需将网页上传的 `user-attachments` 链接直接补充至对应条目内。
+
+</details>
 
 ---
 
@@ -114,24 +143,24 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_qwen4max_fanzhongyan_16x9.mp4">
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=fanzhongyan" title="在线观看完整版 · 无需下载">
         <img src="brand/demos/preview_qwen_fanzhongyan.gif" alt="千古仁臣 · 范仲淹（Qwen4-Max Run 1b 实测成片）" width="100%" />
       </a>
       <br/>
       <strong>《千古仁臣 · 范仲淹》</strong> &nbsp;<sub><code>qwen4-max Run 1b + 审片定向精修</code></sub><br/>
       <sub>应天苦读 → 塞下守边 → 岳阳先忧 · 4 段真实 CCTV 朗诵夹页 · 零台标零重字</sub><br/>
       <sub><code>01:32</code> &nbsp;<code>耗时 58m11s</code> &nbsp;<code>¥9.17 ($1.27)</code> &nbsp;<code>-16.12 LUFS</code> &nbsp;<code>定向精修 3m40s · ¥2.54</code></sub><br/><br/>
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_qwen4max_fanzhongyan_16x9.mp4"><strong>▶ 观看完整 1080p 视频</strong></a>
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=fanzhongyan"><strong>▶ 在线观看完整版（无需下载）</strong></a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_qwen4max_ouyangxiu_16x9.mp4">
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=ouyangxiu" title="在线观看完整版 · 无需下载">
         <img src="brand/demos/preview_qwen_ouyangxiu.gif" alt="醉翁千古 · 欧阳修（Qwen4-Max Run 2 优化后实测成片）" width="100%" />
       </a>
       <br/>
       <strong>《醉翁千古 · 欧阳修》</strong> &nbsp;<sub><code>qwen4-max Run 2 · 迭代优化版</code></sub><br/>
       <sub>文坛初立 → 醉翁山水 → 嘉祐识才 · 自主换曲《空山鸟语》· 单次 3D 渲染零返工</sub><br/>
       <sub><code>01:12</code> &nbsp;<strong><code>耗时 28m27s</code></strong> &nbsp;<strong><code>¥6.69 ($0.93)</code></strong> &nbsp;<code>-16.23 LUFS</code> &nbsp;<code>缓存命中 87.1%</code></sub><br/><br/>
-      <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/demo_qwen4max_ouyangxiu_16x9.mp4"><strong>▶ 观看完整 1080p 视频</strong></a>
+      <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/?demo=ouyangxiu"><strong>▶ 在线观看完整版（无需下载）</strong></a>
     </td>
   </tr>
 </table>
