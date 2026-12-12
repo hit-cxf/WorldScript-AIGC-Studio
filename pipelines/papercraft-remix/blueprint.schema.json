@@ -1,0 +1,434 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WorldScript Papercraft Remix Blueprint v1.0",
+  "description": "Declarative blueprint driving the 3D papercraft world, 2D silk/cardstock mounts, Demucs vocal purification, foley, BGM sculpting, and 16:9 + 9:16 video mastering with zero raw Three.js or FFmpeg boilerplate.",
+  "type": "object",
+  "required": ["title", "style_preset", "duration", "world", "camera_keys"],
+  "properties": {
+    "version": { "type": "string", "default": "1.0" },
+    "project_id": { "type": "string" },
+    "title": { "type": "string", "description": "Main Chinese/English title" },
+    "subtitle": { "type": "string", "default": "" },
+    "style_preset": {
+      "type": "string",
+      "enum": ["song_mudgold", "song_qinglv", "tang_crimson", "modern_stage", "editorial_warm"]
+    },
+    "duration": { "type": "number", "minimum": 5, "maximum": 600 },
+    "fps": { "type": "integer", "default": 30, "enum": [24, 30] },
+    "seed": { "type": "integer", "default": 1005 },
+    "formats": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["16x9", "9x16"] },
+      "default": ["16x9"]
+    },
+    "output_basename": { "type": "string", "description": "Filename stem for final MP4 outputs" },
+    "palette_override": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "pieces_override_js": {
+      "type": "string",
+      "description": "Optional project-relative JS module path exporting custom piece factories"
+    },
+    "world": {
+      "type": "object",
+      "properties": {
+        "bounds": {
+          "type": "object",
+          "properties": {
+            "x0": { "type": "number", "default": -146 },
+            "x1": { "type": "number", "default": 146 },
+            "z0": { "type": "number", "default": -52 },
+            "z1": { "type": "number", "default": 42 }
+          }
+        },
+        "trail": {
+          "type": "object",
+          "properties": {
+            "amp1": { "type": "number", "default": 1.9 },
+            "freq1": { "type": "number", "default": 0.048 },
+            "amp2": { "type": "number", "default": 0.85 },
+            "freq2": { "type": "number", "default": 0.095 },
+            "width": { "type": "number", "default": 4.7 },
+            "road_color": { "type": "string" },
+            "route_dash": { "type": "boolean", "default": true },
+            "route_dash_color": { "type": "string" }
+          }
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["x0", "x1"],
+            "properties": {
+              "x0": { "type": "number" },
+              "x1": { "type": "number" },
+              "ground_color": { "type": "string" },
+              "wash_colors": { "type": "array", "items": { "type": "string" } },
+              "mood": {
+                "type": "string",
+                "enum": [
+                  "dawn_jade", "spring_blossom", "yutang_gold", "autumn_gold",
+                  "ink_rain", "red_cliff", "sea_night", "tang_palace",
+                  "summer_sun", "winter_rift", "highland_dusk", "editorial_day"
+                ]
+              },
+              "mountain_style": {
+                "type": "string",
+                "enum": [
+                  "spring_qinglv", "blossom_jade", "yutang_gold", "autumn_gold",
+                  "qinglv", "redcliff", "ink_rain", "lingnan", "sea_night",
+                  "tang_gold", "alpine_snow", "warm_hills"
+                ]
+              },
+              "flora": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "pine", "bamboo", "willow", "peach", "pear", "maple",
+                    "peony", "sedge", "chrys", "rock",
+                    "camphor", "winter_pine", "birch", "bush_flower", "snow_rock"
+                  ]
+                }
+              },
+              "petal_scatter": { "type": "string", "enum": ["none", "peach", "autumn", "snow"] },
+              "life": {
+                "type": "string",
+                "enum": ["none", "spring_petals", "autumn_leaves", "snow_flakes", "stage_sparkles", "rain_mist", "golden_motes"]
+              }
+            }
+          }
+        },
+        "water": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "x"],
+            "properties": {
+              "kind": { "type": "string", "enum": ["canal", "pond", "braided_river", "sea"] },
+              "x": { "type": "number" },
+              "z": { "type": "number", "default": 11.0 },
+              "width": { "type": "number", "default": 8.8 },
+              "slope": { "type": "number", "default": 0.18 },
+              "rx": { "type": "number", "default": 16.0 },
+              "rz": { "type": "number", "default": 5.4 },
+              "lotus": { "type": "boolean", "default": false }
+            }
+          }
+        },
+        "mountains": {
+          "oneOf": [
+            { "type": "string", "enum": ["auto", "none"] },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["x", "z", "w", "h"],
+                "properties": {
+                  "x": { "type": "number" },
+                  "z": { "type": "number" },
+                  "w": { "type": "number" },
+                  "h": { "type": "number" },
+                  "peaks": { "type": "integer", "default": 4 },
+                  "style": { "type": "string" }
+                }
+              }
+            }
+          ],
+          "default": "auto"
+        },
+        "structures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "kind", "x"],
+            "properties": {
+              "id": { "type": "string" },
+              "kind": { "type": "string", "enum": ["stone_bridge", "wood_bridge", "terrace", "stage_deck"] },
+              "x": { "type": "number" },
+              "w": { "type": "number", "default": 12.0 },
+              "d": { "type": "number", "default": 8.0 },
+              "h": { "type": "number", "default": 1.0 },
+              "steps": { "type": "integer", "default": 3 },
+              "rail_color": { "type": "string" }
+            }
+          }
+        },
+        "landmarks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "kind", "x"],
+            "properties": {
+              "id": { "type": "string" },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "palace_hall", "imperial_stele", "stage_pavilion",
+                  "dorm_house", "tower_block", "alpine_cabin", "parked_car", "modern_arch"
+                ]
+              },
+              "x": { "type": "number" },
+              "z": { "type": "number" },
+              "z_offset": { "type": "number", "default": -4.6 },
+              "on_structure": { "type": "string" },
+              "w": { "type": "number" },
+              "d": { "type": "number" },
+              "wall_h": { "type": "number" },
+              "roof_h": { "type": "number" },
+              "tiers": { "type": "integer", "minimum": 1, "maximum": 3, "default": 1 },
+              "imperial_gold": { "type": "boolean", "default": false },
+              "pillar_color": { "type": "string" },
+              "tile_color": { "type": "string" },
+              "plaster_color": { "type": "string" },
+              "body_color": { "type": "string" },
+              "roof_color": { "type": "string" },
+              "scale": { "type": "number", "default": 1.0 },
+              "yaw": { "type": "number", "default": 0 },
+              "lamp": { "type": "boolean", "default": false },
+              "chimney": { "type": "boolean", "default": false },
+              "header": { "type": "string" },
+              "title": { "type": "string" },
+              "col_right": { "type": "string" },
+              "col_left": { "type": "string" }
+            }
+          }
+        },
+        "signs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["x"],
+            "properties": {
+              "kind": { "type": "string", "enum": ["seal_stele", "signpost", "prayer_post", "guitar_stand", "bench", "camp_chair"], "default": "seal_stele" },
+              "label": { "type": "string" },
+              "badge": { "type": "string", "default": "宋" },
+              "text": { "type": "string" },
+              "x": { "type": "number" },
+              "z": { "type": "number", "default": -3.1 }
+            }
+          }
+        },
+        "lanterns": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "type": "number" },
+              {
+                "type": "object",
+                "required": ["x"],
+                "properties": {
+                  "x": { "type": "number" },
+                  "kind": { "type": "string", "enum": ["palace_lantern", "street_lamp"], "default": "palace_lantern" },
+                  "warm": { "type": "boolean", "default": true }
+                }
+              }
+            ]
+          }
+        },
+        "hero": {
+          "type": "object",
+          "required": ["stages"],
+          "properties": {
+            "archetype": { "type": "string", "enum": ["song_official", "tang_scholar", "modern_person"], "default": "song_official" },
+            "stages": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "until_x": { "type": "number", "default": 999 },
+                  "robe": { "type": "string" },
+                  "robe_side": { "type": "string" },
+                  "trim": { "type": "string" },
+                  "sash": { "type": "string" },
+                  "hat": { "type": "string", "enum": ["topknot", "futou", "tang_cap", "dongpo_hat", "none", "beanie"] },
+                  "beard": { "type": "string", "enum": ["none", "mid", "white"] },
+                  "prop": { "type": "string", "enum": ["none", "scroll", "hu_tablet", "fan", "guitar"] },
+                  "fish_pouch": { "type": "boolean", "default": false },
+                  "coat": { "type": "string" },
+                  "inner_top": { "type": "string" },
+                  "trousers": { "type": "string" },
+                  "hair": { "type": "string" },
+                  "hair_style": { "type": "string", "enum": ["fluffy", "bob", "spiky", "long"] },
+                  "beanie": { "type": ["string", "null"] },
+                  "glasses": { "type": "boolean", "default": false },
+                  "scale": { "type": "number", "default": 1.0 }
+                }
+              }
+            }
+          }
+        },
+        "companion_hero": {
+          "type": ["object", "null"],
+          "description": "Optional second walking hero doll (e.g. dual-protagonist chronicles)"
+        },
+        "companions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "x"],
+            "properties": {
+              "id": { "type": "string" },
+              "archetype": { "type": "string", "enum": ["song_official", "modern_person"], "default": "song_official" },
+              "x": { "type": "number" },
+              "z": { "type": "number" },
+              "z_offset": { "type": "number", "default": -1.7 },
+              "on_structure": { "type": "string" },
+              "yaw": { "type": "number", "default": -0.5 },
+              "robe": { "type": "string" },
+              "coat": { "type": "string" },
+              "hat": { "type": "string" },
+              "beard": { "type": "string" },
+              "prop": { "type": "string" },
+              "scale": { "type": "number", "default": 0.94 }
+            }
+          }
+        },
+        "hero_flora": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "x", "z"],
+            "properties": {
+              "kind": { "type": "string" },
+              "x": { "type": "number" },
+              "z": { "type": "number" },
+              "scale": { "type": "number", "default": 1.05 }
+            }
+          }
+        },
+        "flora_density": { "type": "number", "minimum": 0.2, "maximum": 1.6, "default": 1.0 },
+        "life": {
+          "type": "object",
+          "properties": {
+            "mist": { "type": "boolean", "default": true },
+            "puffs": { "type": "boolean", "default": true },
+            "flock": { "type": "string", "enum": ["none", "swallows", "cranes", "birds"], "default": "swallows" }
+          }
+        },
+        "fold_end_sec": { "type": "number", "description": "Timestamp when pop-up scroll gently folds flat at finale" }
+      }
+    },
+    "camera_keys": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["t", "hero_x", "cam_x"],
+        "properties": {
+          "t": { "type": "number" },
+          "hero_x": { "type": "number" },
+          "hero2_x": { "type": "number" },
+          "cam_x": { "type": "number" },
+          "mode": { "type": "string", "enum": ["walk", "pause"], "default": "walk" },
+          "tower_lift": { "type": "number", "default": 0 }
+        }
+      }
+    },
+    "title_card": {
+      "type": ["object", "null"],
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "seal": { "type": "string" },
+        "start": { "type": "number" },
+        "end": { "type": "number" }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "subtitle", "start", "end"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "seal": { "type": "string" },
+          "theme": { "type": "string", "enum": ["jade", "blossom", "gold", "autumn", "crimson", "warm", "cool", "sage"], "default": "jade" },
+          "start": { "type": "number" },
+          "end": { "type": "number" }
+        }
+      }
+    },
+    "epilogue_card": {
+      "type": ["object", "null"],
+      "properties": {
+        "heading": { "type": "string" },
+        "body": { "type": "string" },
+        "start": { "type": "number" },
+        "end": { "type": "number" }
+      }
+    },
+    "ending_card": {
+      "type": ["object", "null"],
+      "properties": {
+        "quote": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "seal": { "type": "string" },
+        "start": { "type": "number" },
+        "end": { "type": "number" }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "bgm_path": { "type": "string" },
+        "bgm_parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["start_sec", "duration"],
+            "properties": {
+              "start_sec": { "type": "number", "minimum": 0 },
+              "duration": { "type": "number", "minimum": 1 }
+            }
+          }
+        },
+        "crossfade_sec": { "type": "number", "default": 4.0 },
+        "bgm_gain": { "type": "number", "default": 0.48 },
+        "duck_ratio": { "type": "number", "default": 0.48 },
+        "foley_gain": { "type": "number", "default": 0.34 },
+        "voice_base_gain": { "type": "number", "default": 0.64 },
+        "fade_in_sec": { "type": "number", "default": 0.35 },
+        "fade_out_sec": { "type": "number", "default": 3.5 },
+        "target_lufs": { "type": "number", "default": -16.0 }
+      }
+    },
+    "inserts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "src", "ss", "dur", "timeline_start"],
+        "properties": {
+          "id": { "type": "string" },
+          "source_id": { "type": "string" },
+          "src": { "type": "string" },
+          "ss": { "type": "number", "minimum": 0 },
+          "dur": { "type": "number", "minimum": 0.5 },
+          "timeline_start": { "type": "number", "minimum": 0 },
+          "crop_expr": { "type": "string", "default": "crop=iw:ih:0:0" },
+          "tone_mode": {
+            "type": "string",
+            "enum": ["yutang_spring", "yutang_blossom", "yutang_gold", "autumn_gold", "song_qinglv", "warm_film", "cool_night", "editorial_clean"],
+            "default": "yutang_spring"
+          },
+          "mount_theme": {
+            "type": "string",
+            "enum": ["jade", "blossom", "gold", "autumn", "crimson", "warm", "cool", "sage"],
+            "default": "jade"
+          },
+          "meta": { "type": "string", "default": "" },
+          "quote": { "type": "string", "default": "" },
+          "quote_lines_9x16": { "type": "array", "items": { "type": "string" } },
+          "seal": { "type": "string", "default": "" },
+          "voice_gain_db": { "type": "number", "default": 1.5 },
+          "use_demucs": { "type": "boolean", "default": true }
+        }
+      }
+    }
+  }
+}

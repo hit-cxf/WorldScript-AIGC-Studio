@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorldScript · 我思 — Brand Motion Intro</title>
+  <style>
+    :root {
+      --bg-deep: #0b0d12;
+      --jade-bright: #72cbb0;
+      --jade-mid: #4ea88d;
+      --jade-deep: #286b5c;
+      --gold-bright: #f5d88b;
+      --gold-mid: #dfb158;
+      --gold-deep: #c4862f;
+      --vermilion: #e04f3e;
+      --vermilion-glow: #ff6b57;
+      --ivory: #f4f5f8;
+      --pearl: #a4adc0;
+      --muted: #687285;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #07090d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    /* Exact 1280x720 cinematic stage, responsive when viewed interactively */
+    .stage-shell {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+      overflow: hidden;
+      background: var(--bg-deep);
+      box-shadow: 0 32px 120px rgba(0, 0, 0, 0.72);
+    }
+
+    body.capture-mode .stage-shell {
+      box-shadow: none;
+    }
+
+    /* Atmospheric ambient canvas */
+    .bg-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 72% 62% at 50% 42%, rgba(28, 34, 48, 0.56) 0%, rgba(14, 17, 24, 0.25) 55%, rgba(8, 10, 14, 0.85) 100%),
+        linear-gradient(180deg, #0d1016 0%, #0b0d12 52%, #090b0f 100%);
+      pointer-events: none;
+    }
+
+    /* Subtle architectural scroll/code drafting grid */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(245, 213, 140, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 213, 140, 0.032) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 58% 58% at 50% 48%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.18) 65%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 58% 58% at 50% 48%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.18) 65%, transparent 100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Dual mineral jade (left) + mud-gold (right) unfolding atmospheric bloom */
+    .ambient-jade {
+      position: absolute;
+      left: 50%;
+      top: 196px;
+      width: 560px;
+      height: 340px;
+      margin-left: -450px;
+      margin-top: -170px;
+      background: radial-gradient(ellipse at center, rgba(78, 168, 141, 0.22) 0%, rgba(40, 107, 92, 0.07) 48%, transparent 72%);
+      filter: blur(28px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ambient-gold {
+      position: absolute;
+      left: 50%;
+      top: 196px;
+      width: 560px;
+      height: 340px;
+      margin-left: -110px;
+      margin-top: -170px;
+      background: radial-gradient(ellipse at center, rgba(242, 210, 130, 0.22) 0%, rgba(196, 134, 47, 0.08) 48%, transparent 72%);
+      filter: blur(28px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ambient-vermilion {
+      position: absolute;
+      left: 50%;
+      top: 360px;
+      width: 420px;
+      height: 420px;
+      margin-left: -210px;
+      margin-top: -210px;
+      background: radial-gradient(circle at center, rgba(245, 213, 140, 0.24) 0%, rgba(224, 79, 62, 0.14) 38%, transparent 70%);
+      filter: blur(24px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Deterministic particle & light-ray canvas */
+    #fxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      pointer-events: none;
+    }
+
+    /* Delicate editorial corner hairlines */
+    .corner-frame {
+      position: absolute;
+      inset: 34px 40px;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .corner-frame::before,
+    .corner-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(245, 213, 140, 0.06);
+      border-radius: 18px;
+      mask-image: radial-gradient(circle at 50% 50%, transparent 56%, black 100%);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 56%, black 100%);
+    }
+
+    /* ============================================================
+       BEAT 3: HERO <|> BADGE & POP-UP UNFOLD
+       ============================================================ */
+    .logo-stage {
+      position: absolute;
+      left: 50%;
+      top: 108px;
+      width: 168px;
+      height: 168px;
+      margin-left: -84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 720px;
+      pointer-events: none;
+    }
+
+    .logo-halo-ring {
+      position: absolute;
+      inset: -14px;
+      border-radius: 44px;
+      background: radial-gradient(circle at 50% 50%, rgba(245, 213, 140, 0.24) 0%, rgba(224, 79, 62, 0.12) 48%, transparent 72%);
+      filter: blur(16px);
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    /* Obsidian rounded-square badge shell */
+    .badge-shell {
+      position: relative;
+      width: 168px;
+      height: 168px;
+      border-radius: 39px;
+      background: linear-gradient(135deg, #1b2029 0%, #13171f 55%, #0b0e13 100%);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.68),
+        0 0 0 1.5px rgba(255, 255, 255, 0.11),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(245, 213, 140, 0.12);
+      opacity: 0;
+      transform: scale(0.84);
+      overflow: hidden;
+    }
+
+    .badge-rim-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: 39px;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(245,213,140,0.55) 48%, rgba(224,79,62,0.45) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .badge-inner-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(245, 213, 140, 0.22) 0%, rgba(224, 79, 62, 0.08) 46%, transparent 74%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Vector <|> layers inside badge for crisp 3D pop-up unfolding */
+    .badge-wings-wrap {
+      position: absolute;
+      inset: 0;
+      perspective: 520px;
+    }
+
+    .wing-clip {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      overflow: hidden;
+    }
+    .wing-clip.left {
+      left: 0;
+    }
+    .wing-clip.right {
+      right: 0;
+    }
+
+    .wing-layer {
+      position: absolute;
+      top: 0;
+      width: 168px;
+      height: 168px;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+    .wing-clip.left .wing-layer {
+      left: 0;
+      transform-origin: 84px 84px;
+    }
+    .wing-clip.right .wing-layer {
+      right: 0;
+      transform-origin: 84px 84px;
+    }
+
+    .cursor-spine-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    /* Rising beam connecting Beat 2 'l' to Beat 3 '|' spine */
+    .rising-spine-beam {
+      position: absolute;
+      left: 50%;
+      width: 10px;
+      margin-left: -5px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #ffffff 0%, #f5d58c 52%, #e04f3e 100%);
+      box-shadow:
+        0 0 16px rgba(245, 213, 140, 0.85),
+        0 0 34px rgba(224, 79, 62, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: center center;
+    }
+
+    /* Horizontal scroll-unfold hairlines flanking the badge */
+    .scroll-wing-line {
+      position: absolute;
+      top: 192px;
+      height: 1px;
+      width: 200px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .scroll-wing-line.left {
+      right: calc(50% + 108px);
+      background: linear-gradient(270deg, rgba(114, 203, 176, 0.42) 0%, rgba(114, 203, 176, 0.08) 55%, transparent 100%);
+      transform-origin: right center;
+    }
+    .scroll-wing-line.right {
+      left: calc(50% + 108px);
+      background: linear-gradient(90deg, rgba(245, 216, 139, 0.42) 0%, rgba(245, 216, 139, 0.08) 55%, transparent 100%);
+      transform-origin: left center;
+    }
+
+    /* ============================================================
+       BEAT 4: BRAND WORDMARK & POETIC SUBTITLE
+       ============================================================ */
+    .brand-lockup {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 306px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .title-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      line-height: 1.12;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .title-en {
+      font-family: "Avenir Next", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      font-size: 50px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .title-en .t-world {
+      color: #f7f8fb;
+    }
+
+    .title-en .t-script {
+      background: linear-gradient(135deg, #faecc2 0%, #f2d282 55%, #d69c46 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .title-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff5d6 0%, #f5d58c 45%, #e04f3e 100%);
+      box-shadow:
+        0 0 10px rgba(245, 213, 140, 0.72),
+        0 0 22px rgba(224, 79, 62, 0.55);
+      transform: translateY(1px);
+    }
+
+    .title-cn {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", "PingFang SC", serif;
+      font-size: 46px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #f4eee2;
+      transform: translateY(-1px);
+    }
+
+    .divider-line {
+      margin-top: 24px;
+      width: 280px;
+      height: 1px;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(114, 203, 176, 0.45) 26%,
+        rgba(245, 213, 140, 0.65) 50%,
+        rgba(224, 79, 62, 0.42) 74%,
+        transparent 100%);
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .poetic-cn {
+      margin-top: 22px;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: 27px;
+      font-weight: 500;
+      letter-spacing: 0.46em;
+      padding-left: 0.46em; /* Optical centering for wide letter-spacing */
+      color: #e6cda0;
+      text-shadow: 0 2px 24px rgba(242, 210, 130, 0.18);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .studio-kicker {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 598px;
+      text-align: center;
+      font-family: "SF Mono", "Menlo", "Monaco", monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.38em;
+      padding-left: 0.38em;
+      color: rgba(164, 173, 192, 0.48);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       BEATS 1 -> 2 -> 3 -> 4: LIVING MONOSPACE SLOGAN ENGINE
+       "The Wor|d." -> "The Wor[l]d, The Word."
+       ============================================================ */
+    .phrase-anchor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 360px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform: translateY(-50%);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .phrase-row {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      font-family: "SF Mono", "Menlo", "Monaco", ui-monospace, monospace;
+      font-size: 56px;
+      font-weight: 400;
+      letter-spacing: 0.025em;
+      line-height: 1.2;
+      white-space: nowrap;
+      color: var(--ivory);
+    }
+
+    .ch {
+      display: inline-block;
+      will-change: opacity, transform;
+    }
+
+    /* The transformative slot between 'r' and 'd' */
+    .cursor-l-slot {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 1.15em;
+      vertical-align: baseline;
+      overflow: visible;
+    }
+
+    /* Pure luminous vertical cursor bar '|' */
+    .living-cursor {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 4.5px;
+      height: 60px;
+      margin-left: -2.25px;
+      margin-top: -31px;
+      border-radius: 2.5px;
+      background: linear-gradient(180deg, #ffffff 0%, #f5d58c 54%, #e04f3e 100%);
+      box-shadow:
+        0 0 12px rgba(245, 213, 140, 0.85),
+        0 0 28px rgba(224, 79, 62, 0.65);
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+
+    /* Flash halo when cursor locks into 'l' */
+    .cursor-flash {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 110px;
+      height: 110px;
+      margin-left: -55px;
+      margin-top: -55px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 245, 215, 0.9) 0%, rgba(245, 213, 140, 0.45) 32%, rgba(224, 79, 62, 0.18) 60%, transparent 75%);
+      opacity: 0;
+      transform: scale(0.2);
+      pointer-events: none;
+    }
+
+    /* The locked-in luminous 'l' glyph */
+    .locked-l {
+      position: relative;
+      display: inline-block;
+      font-weight: 600;
+      background: linear-gradient(180deg, #ffffff 0%, #f7dc96 48%, #ff634e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 10px rgba(255, 107, 87, 0.72));
+      opacity: 0;
+      will-change: opacity, transform, filter;
+    }
+
+    /* Subtle luminous stem aura behind locked 'l' so it always echoes '|' */
+    .locked-l-aura {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 8px;
+      height: 54px;
+      margin-left: -4px;
+      margin-top: -28px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(245,213,140,0.45) 50%, rgba(224,79,62,0.55) 100%);
+      filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Punctuation morph: '.' -> ',' */
+    .punct-slot {
+      position: relative;
+      display: inline-block;
+    }
+    .punct-comma {
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      color: #c8cfdd;
+    }
+
+    /* Expanding ", The Word." suffix */
+    .suffix-wrap {
+      display: inline-flex;
+      overflow: hidden;
+      vertical-align: baseline;
+      width: 0px;
+      color: #9ba5b8;
+    }
+    .suffix-inner {
+      display: inline-flex;
+      white-space: pre;
+    }
+
+    /* ============================================================
+       INTERACTIVE CONTROLS (hidden during headless capture)
+       ============================================================ */
+    .controls {
+      position: absolute;
+      right: 26px;
+      bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 20;
+    }
+
+    body.capture-mode .controls,
+    body.capture-mode .progress-track {
+      display: none !important;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(18, 22, 30, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #e6ebf4;
+      font-family: "SF Mono", "Menlo", monospace;
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+    .ctrl-btn:hover {
+      border-color: rgba(245, 213, 140, 0.45);
+      background: rgba(28, 33, 45, 0.88);
+    }
+    .ctrl-btn:active {
+      transform: scale(0.97);
+    }
+    .ctrl-time {
+      font-family: "SF Mono", "Menlo", monospace;
+      font-size: 11px;
+      color: rgba(164, 173, 192, 0.72);
+      min-width: 78px;
+      text-align: right;
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      z-index: 20;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4ea88d 0%, #f5d58c 55%, #e04f3e 100%);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-shell" id="stage">
+    <div class="bg-vignette"></div>
+    <div class="bg-grid" id="bgGrid"></div>
+    <div class="ambient-jade" id="ambientJade"></div>
+    <div class="ambient-gold" id="ambientGold"></div>
+    <div class="ambient-vermilion" id="ambientVermilion"></div>
+    <canvas id="fxCanvas" width="1280" height="720"></canvas>
+    <div class="corner-frame" id="cornerFrame"></div>
+
+    <!-- Flanking scroll horizon hairlines -->
+    <div class="scroll-wing-line left" id="scrollLineLeft"></div>
+    <div class="scroll-wing-line right" id="scrollLineRight"></div>
+
+    <!-- Rising cursor beam (Beat 2 -> Beat 3 handoff) -->
+    <div class="rising-spine-beam" id="risingBeam"></div>
+
+    <!-- Beat 3: Iconic <|> Pop-Up Badge -->
+    <div class="logo-stage" id="logoStage">
+      <div class="logo-halo-ring" id="logoHalo"></div>
+      <div class="badge-shell" id="badgeShell">
+        <div class="badge-inner-glow" id="badgeInnerGlow"></div>
+
+        <!-- Clipped 3D pop-up wings -->
+        <div class="badge-wings-wrap">
+          <div class="wing-clip left">
+            <div class="wing-layer" id="wingLeft">
+              <svg viewBox="0 0 64 64" width="168" height="168" fill="none">
+                <defs>
+                  <linearGradient id="intro-left" x1="12" y1="18" x2="29" y2="46" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#72cbb0"/>
+                    <stop offset="50%" stop-color="#4ea88d"/>
+                    <stop offset="100%" stop-color="#286b5c"/>
+                  </linearGradient>
+                </defs>
+                <path d="M28.8 18.8 L12.4 32 L28.8 45.2 L28.8 38 L21.35 32 L28.8 26 Z" fill="url(#intro-left)"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="wing-clip right">
+            <div class="wing-layer" id="wingRight">
+              <svg viewBox="0 0 64 64" width="168" height="168" fill="none">
+                <defs>
+                  <linearGradient id="intro-right" x1="35" y1="18" x2="52" y2="46" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f5d88b"/>
+                    <stop offset="52%" stop-color="#dfb158"/>
+                    <stop offset="100%" stop-color="#c4862f"/>
+                  </linearGradient>
+                </defs>
+                <path d="M35.2 18.8 L51.6 32 L35.2 45.2 L35.2 38 L42.65 32 L35.2 26 Z" fill="url(#intro-right)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Luminous center cursor spine '|' -->
+        <div class="cursor-spine-layer" id="badgeSpine">
+          <svg viewBox="0 0 64 64" width="168" height="168" fill="none">
+            <defs>
+              <linearGradient id="intro-cursor" x1="32" y1="10" x2="32" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="52%" stop-color="#f5d58c"/>
+                <stop offset="100%" stop-color="#e04f3e"/>
+              </linearGradient>
+              <filter id="intro-cursor-glow" x="-50%" y="-20%" width="200%" height="140%">
+                <feGaussianBlur stdDeviation="0.9" result="blur"/>
+                <feComponentTransfer in="blur" result="softBlur">
+                  <feFuncA type="linear" slope="0.65"/>
+                </feComponentTransfer>
+                <feMerge>
+                  <feMergeNode in="softBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <rect x="30.2" y="10.5" width="3.6" height="43" rx="1.8" fill="url(#intro-cursor)" filter="url(#intro-cursor-glow)"/>
+          </svg>
+        </div>
+
+        <div class="badge-rim-glow" id="badgeRimGlow"></div>
+      </div>
+    </div>
+
+    <!-- Beat 4: Brand Wordmark & Poetic Subtitle -->
+    <div class="brand-lockup" id="brandLockup">
+      <div class="title-row" id="titleRow">
+        <span class="title-en"><span class="t-world">World</span><span class="t-script">Script</span></span>
+        <span class="title-dot" aria-hidden="true"></span>
+        <span class="title-cn">我思</span>
+      </div>
+      <div class="divider-line" id="dividerLine"></div>
+      <div class="poetic-cn" id="poeticCn">江山如话</div>
+    </div>
+
+    <!-- Beats 1-4: Living Monospace Transformation ("The Wor|d." -> "The Wor[l]d, The Word.") -->
+    <div class="phrase-anchor" id="phraseAnchor">
+      <div class="phrase-row" id="phraseRow">
+        <span class="ch" data-i="0">T</span><span class="ch" data-i="1">h</span><span class="ch" data-i="2">e</span><span class="ch" data-i="3">&nbsp;</span><span class="ch" data-i="4">W</span><span class="ch" data-i="5">o</span><span class="ch" data-i="6">r</span><span class="cursor-l-slot" id="cursorLSlot"><span class="cursor-flash" id="cursorFlash"></span><span class="locked-l-aura" id="lockedLAura"></span><span class="living-cursor" id="livingCursor"></span><span class="locked-l" id="lockedL">l</span></span><span class="ch" data-i="7">d</span><span class="punct-slot ch" data-i="8"><span id="punctDot">.</span><span class="punct-comma" id="punctComma">,</span></span><span class="suffix-wrap" id="suffixWrap"><span class="suffix-inner" id="suffixInner"><span class="sch" data-s="0">&nbsp;</span><span class="sch" data-s="1">T</span><span class="sch" data-s="2">h</span><span class="sch" data-s="3">e</span><span class="sch" data-s="4">&nbsp;</span><span class="sch" data-s="5">W</span><span class="sch" data-s="6">o</span><span class="sch" data-s="7">r</span><span class="sch" data-s="8">d</span><span class="sch" data-s="9">.</span></span></span>
+      </div>
+    </div>
+
+    <div class="studio-kicker" id="studioKicker">WORLDSCRIPT AIGC STUDIO</div>
+
+    <!-- Interactive UI controls -->
+    <div class="controls" id="controls">
+      <span class="ctrl-time" id="ctrlTime">0.00 / 4.80s</span>
+      <button class="ctrl-btn" id="btnPlayPause" type="button">Pause</button>
+      <button class="ctrl-btn" id="btnReplay" type="button">↻ Replay</button>
+    </div>
+    <div class="progress-track" id="progressTrack">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DURATION = 4.8;
+      const params = new URLSearchParams(window.location.search);
+      const isCapture = params.get("capture") === "1";
+      if (isCapture) {
+        document.body.classList.add("capture-mode");
+      }
+
+      // Responsive scaling for arbitrary browser window sizes
+      const stage = document.getElementById("stage");
+      function fitStage() {
+        if (isCapture) {
+          stage.style.transform = "none";
+          return;
+        }
+        const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720, 1);
+        stage.style.transform = `scale(${scale})`;
+      }
+      fitStage();
+      window.addEventListener("resize", fitStage);
+
+      // DOM refs
+      const bgGrid = document.getElementById("bgGrid");
+      const ambientJade = document.getElementById("ambientJade");
+      const ambientGold = document.getElementById("ambientGold");
+      const ambientVermilion = document.getElementById("ambientVermilion");
+      const cornerFrame = document.getElementById("cornerFrame");
+      const scrollLineLeft = document.getElementById("scrollLineLeft");
+      const scrollLineRight = document.getElementById("scrollLineRight");
+      const risingBeam = document.getElementById("risingBeam");
+
+      const logoHalo = document.getElementById("logoHalo");
+      const badgeShell = document.getElementById("badgeShell");
+      const badgeRimGlow = document.getElementById("badgeRimGlow");
+      const badgeInnerGlow = document.getElementById("badgeInnerGlow");
+      const wingLeft = document.getElementById("wingLeft");
+      const wingRight = document.getElementById("wingRight");
+      const badgeSpine = document.getElementById("badgeSpine");
+
+      const titleRow = document.getElementById("titleRow");
+      const dividerLine = document.getElementById("dividerLine");
+      const poeticCn = document.getElementById("poeticCn");
+      const studioKicker = document.getElementById("studioKicker");
+
+      const phraseAnchor = document.getElementById("phraseAnchor");
+      const cursorLSlot = document.getElementById("cursorLSlot");
+      const livingCursor = document.getElementById("livingCursor");
+      const cursorFlash = document.getElementById("cursorFlash");
+      const lockedL = document.getElementById("lockedL");
+      const lockedLAura = document.getElementById("lockedLAura");
+      const punctDot = document.getElementById("punctDot");
+      const punctComma = document.getElementById("punctComma");
+      const suffixWrap = document.getElementById("suffixWrap");
+      const suffixInner = document.getElementById("suffixInner");
+
+      const chars = Array.from(document.querySelectorAll(".ch"));
+      const schars = Array.from(document.querySelectorAll(".sch"));
+
+      const ctrlTime = document.getElementById("ctrlTime");
+      const btnPlayPause = document.getElementById("btnPlayPause");
+      const btnReplay = document.getElementById("btnReplay");
+      const progressTrack = document.getElementById("progressTrack");
+      const progressFill = document.getElementById("progressFill");
+
+      // Measure exact monospace metrics once
+      const measuredLWidth = Math.max(lockedL.getBoundingClientRect().width, 34);
+      const measuredSuffixWidth = Math.max(suffixInner.getBoundingClientRect().width, 340);
+
+      // Deterministic particle field on 2D canvas
+      const canvas = document.getElementById("fxCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function mulberry32(seed) {
+        return function () {
+          let t = (seed += 0x6d2b79f5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rand = mulberry32(20261212);
+      const motes = [];
+      for (let i = 0; i < 34; i++) {
+        const side = i % 2 === 0 ? -1 : 1;
+        motes.push({
+          x0: 640 + side * (55 + rand() * 440),
+          y0: 90 + rand() * 540,
+          vx: side * (5 + rand() * 14),
+          vy: -(8 + rand() * 18),
+          r: 0.9 + rand() * 1.9,
+          phase: rand() * Math.PI * 2,
+          color: i % 3 === 0 ? "rgba(114, 203, 176," : (i % 3 === 1 ? "rgba(245, 213, 140," : "rgba(255, 130, 108,")
+        });
+      }
+
+      // Easing helpers
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const norm = (t, t0, t1) => clamp((t - t0) / (t1 - t0), 0, 1);
+      const lerp = (a, b, u) => a + (b - a) * u;
+
+      function easeOutCubic(x) {
+        return 1 - Math.pow(1 - x, 3);
+      }
+      function easeOutQuint(x) {
+        return 1 - Math.pow(1 - x, 5);
+      }
+      function easeInOutCubic(x) {
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      }
+      // Subtle pop-up spring overshoot matching cubic-bezier(0.22, 1, 0.36, 1) + delicate cardstock settle
+      function easeOutBackSoft(x) {
+        const c1 = 1.25;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+      }
+
+      function renderCanvas(t, unfoldP, flashP, lockupP) {
+        ctx.clearRect(0, 0, 1280, 720);
+
+        // 1. Beat 2 radial warm pulse wave when cursor locks into 'l'
+        if (flashP > 0 && flashP < 1) {
+          const r = lerp(18, 175, easeOutCubic(flashP));
+          const alpha = (1 - flashP) * 0.38;
+          const grad = ctx.createRadialGradient(640, 360, r * 0.4, 640, 360, r);
+          grad.addColorStop(0, `rgba(245, 213, 140, 0)`);
+          grad.addColorStop(0.75, `rgba(245, 213, 140, ${alpha * 0.55})`);
+          grad.addColorStop(1, `rgba(224, 79, 62, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(640, 360, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Beat 3 soft feathered bilateral jade/gold atmospheric light bloom (zero hard polygon edges)
+        if (unfoldP > 0.02) {
+          const bloomIntensity = Math.sin(clamp(unfoldP, 0, 1) * Math.PI) * 0.20 + lockupP * 0.07;
+          if (bloomIntensity > 0.004) {
+            const offset = lerp(24, 155, easeOutCubic(unfoldP));
+            const rad = lerp(95, 240, easeOutCubic(unfoldP));
+
+            // Soft feathered left jade aura
+            const lg = ctx.createRadialGradient(640 - offset, 192, 6, 640 - offset, 192, rad);
+            lg.addColorStop(0, `rgba(114, 203, 176, ${bloomIntensity.toFixed(3)})`);
+            lg.addColorStop(0.5, `rgba(78, 168, 141, ${(bloomIntensity * 0.38).toFixed(3)})`);
+            lg.addColorStop(1, "rgba(40, 107, 92, 0)");
+            ctx.fillStyle = lg;
+            ctx.beginPath();
+            ctx.arc(640 - offset, 192, rad, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Soft feathered right mud-gold aura
+            const rg = ctx.createRadialGradient(640 + offset, 192, 6, 640 + offset, 192, rad);
+            rg.addColorStop(0, `rgba(245, 216, 139, ${bloomIntensity.toFixed(3)})`);
+            rg.addColorStop(0.5, `rgba(223, 177, 88, ${(bloomIntensity * 0.38).toFixed(3)})`);
+            rg.addColorStop(1, "rgba(196, 134, 47, 0)");
+            ctx.fillStyle = rg;
+            ctx.beginPath();
+            ctx.arc(640 + offset, 192, rad, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 3. Ambient floating mineral-gold / jade motes (emerge gently from Beat 3 onward)
+        const motePresence = easeOutCubic(norm(t, 2.05, 3.35));
+        if (motePresence > 0.01) {
+          for (const m of motes) {
+            const dt = Math.max(0, t - 1.9);
+            const x = m.x0 + m.vx * dt * 0.55 + Math.sin(t * 1.4 + m.phase) * 6;
+            const y = m.y0 + m.vy * dt * 0.55 + Math.cos(t * 1.1 + m.phase) * 4;
+            const twinkle = 0.45 + 0.55 * Math.sin(t * 2.6 + m.phase);
+            const a = motePresence * twinkle * 0.36;
+            ctx.fillStyle = `${m.color} ${a.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(x, y, m.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      function renderAt(rawT) {
+        const t = clamp(rawT, 0, DURATION);
+
+        // ============================================================
+        // BEAT 1 (0.00 - 0.90s): "The Wor|d." types/fades in + blinking cursor
+        // ============================================================
+        // Typing reveal for "The Word." across 0.00 -> 0.36s
+        chars.forEach((el, idx) => {
+          const cStart = idx * 0.034;
+          const cP = easeOutCubic(norm(t, cStart, cStart + 0.12));
+          el.style.opacity = cP.toFixed(4);
+          el.style.transform = `translateY(${lerp(8, 0, cP).toFixed(2)}px)`;
+        });
+
+        // Cursor presence & crisp terminal blink in Beat 1
+        // Bright at t=0.08..0.58 (so t=0.50s is razor-bright!), crisp dip 0.62..0.74, warm brighten 0.76..0.90
+        let cursorOpacity = easeOutCubic(norm(t, 0.02, 0.14));
+        let cursorScaleY = 1;
+        if (t >= 0.59 && t < 0.77) {
+          // Smooth crisp blink dip centered at 0.68s
+          const b = Math.sin(norm(t, 0.59, 0.77) * Math.PI);
+          cursorOpacity *= (1 - 0.84 * b);
+          cursorScaleY = 1 - 0.05 * b;
+        } else if (t >= 0.77 && t < 0.96) {
+          // Anticipatory warm glow swell before locking into 'l'
+          const swell = easeInOutCubic(norm(t, 0.77, 0.96));
+          cursorScaleY = lerp(1, 1.09, swell);
+        }
+
+        // ============================================================
+        // BEAT 2 (0.90 - 1.80s): Cursor locks into 'l' -> "The Wor[l]d, The Word."
+        // ============================================================
+        const lockP = easeInOutCubic(norm(t, 0.92, 1.24));
+        const expandSlotP = easeOutCubic(norm(t, 0.92, 1.28));
+        const flashP = norm(t, 0.90, 1.44);
+
+        // Slot opens smoothly from crisp cursor width (12px) to full monospace 'l' width
+        const slotW = lerp(12, measuredLWidth, expandSlotP);
+        cursorLSlot.style.width = `${slotW.toFixed(2)}px`;
+
+        // Cross-morph: living cursor bar smoothly settles into the glowing 'l'
+        const barFadeOut = 1 - easeInOutCubic(norm(t, 1.00, 1.24));
+        livingCursor.style.opacity = (cursorOpacity * barFadeOut).toFixed(4);
+        livingCursor.style.transform = `scaleY(${lerp(cursorScaleY, 0.92, 1 - barFadeOut).toFixed(3)})`;
+
+        // Flash burst at moment of lock-in
+        const flashBell = Math.sin(clamp(flashP, 0, 1) * Math.PI);
+        cursorFlash.style.opacity = (flashBell * 0.88).toFixed(4);
+        cursorFlash.style.transform = `scale(${lerp(0.28, 1.35, easeOutCubic(flashP)).toFixed(3)})`;
+
+        // Locked-in vermilion-gold 'l' emerges crisply & breathes softly in Beat 4
+        const lAppear = easeOutCubic(norm(t, 0.98, 1.24));
+        const beat4Breath = t > 2.9 ? (0.5 + 0.5 * Math.sin((t - 2.9) * 3.1)) : 0;
+        lockedL.style.opacity = lAppear.toFixed(4);
+        const lScale = lerp(1.16, 1.0, easeOutCubic(norm(t, 1.00, 1.36))) + beat4Breath * 0.015;
+        lockedL.style.transform = `scale(${lScale.toFixed(4)})`;
+
+        // Glowing stem aura behind 'l' so the cursor metaphor stays alive forever
+        const auraBase = lAppear * lerp(0.82, 0.42, easeOutCubic(norm(t, 1.24, 1.78)));
+        const auraBreath = auraBase + (t > 2.9 ? beat4Breath * 0.36 : 0);
+        lockedLAura.style.opacity = clamp(auraBreath, 0, 0.95).toFixed(4);
+
+        // Punctuation '.' -> ',' and ", The Word." glides open smoothly
+        const commaP = easeInOutCubic(norm(t, 1.02, 1.24));
+        punctDot.style.opacity = (1 - commaP).toFixed(4);
+        punctComma.style.opacity = commaP.toFixed(4);
+
+        const suffixExpand = easeOutQuint(norm(t, 1.00, 1.48));
+        suffixWrap.style.width = `${(measuredSuffixWidth * suffixExpand).toFixed(2)}px`;
+        schars.forEach((el, idx) => {
+          const sStart = 1.04 + idx * 0.032;
+          const sP = easeOutCubic(norm(t, sStart, sStart + 0.16));
+          el.style.opacity = sP.toFixed(4);
+          el.style.transform = `translateX(${lerp(-10, 0, sP).toFixed(2)}px)`;
+        });
+
+        // Subtle vermilion glow in stage center during Beat 1-2
+        const centerVerm =
+          easeOutCubic(norm(t, 0.08, 0.45)) * 0.34 +
+          flashBell * 0.55;
+        const centerVermFade = 1 - easeInOutCubic(norm(t, 1.80, 2.35));
+        ambientVermilion.style.opacity = (centerVerm * centerVermFade).toFixed(4);
+
+        // ============================================================
+        // BEAT 3 (1.80 - 2.90s): Spine rises & <|> pop-up wings unfold
+        // ============================================================
+        // Phrase glides down from y=360 (scale 1.0) to y=528 (scale 0.46 -> ~25.8px crisp mono)
+        const phraseMoveP = easeInOutCubic(norm(t, 1.80, 2.52));
+        const phraseY = lerp(360, 526, phraseMoveP);
+        const phraseScale = lerp(1.0, 0.455, phraseMoveP);
+        phraseAnchor.style.top = `${phraseY.toFixed(2)}px`;
+        phraseAnchor.style.transform = `translateY(-50%) scale(${phraseScale.toFixed(4)})`;
+
+        // Rising luminous beam travelling from 'l' up to badge center (y=192)
+        const riseP = easeOutQuint(norm(t, 1.80, 2.18));
+        const beamFadeIn = easeOutCubic(norm(t, 1.80, 1.92));
+        const beamFadeOut = 1 - easeInOutCubic(norm(t, 2.04, 2.26));
+        const beamTop = lerp(322, 138, riseP);
+        const beamH = lerp(52, 114, Math.sin(riseP * Math.PI * 0.85));
+        risingBeam.style.top = `${beamTop.toFixed(2)}px`;
+        risingBeam.style.height = `${beamH.toFixed(2)}px`;
+        risingBeam.style.opacity = (beamFadeIn * beamFadeOut).toFixed(4);
+
+        // Obsidian badge container materializes around the rising spine
+        const badgeInP = easeOutCubic(norm(t, 1.96, 2.34));
+        badgeShell.style.opacity = badgeInP.toFixed(4);
+        badgeShell.style.transform = `scale(${lerp(0.84, 1.0, badgeInP).toFixed(4)})`;
+
+        // Badge spine '|' appears as rising beam docks into place
+        const spineInP = easeOutCubic(norm(t, 2.00, 2.24));
+        const spineBreathScale = 1 + (t > 2.9 ? beat4Breath * 0.022 : 0);
+        badgeSpine.style.opacity = spineInP.toFixed(4);
+        badgeSpine.style.transform = `scaleY(${(lerp(0.55, 1.0, spineInP) * spineBreathScale).toFixed(4)})`;
+
+        // HERO POP-UP UNFOLD: Left jade '<' & Right mud-gold '>' swing open from behind spine!
+        // Timed so at t=2.50s unfoldRaw ≈ 0.44 -> vividly mid-unfold (~72% open with 3D cardstock angle & warm rim bloom!)
+        const unfoldRaw = norm(t, 2.16, 2.94);
+        const unfoldElastic = unfoldRaw <= 0 ? 0 : (unfoldRaw >= 1 ? 1 : easeOutBackSoft(unfoldRaw));
+        const unfoldClean = easeOutCubic(unfoldRaw);
+        const wingOpacity = easeOutCubic(norm(t, 2.16, 2.30));
+
+        // 3D book-page hinge angle from ±80deg -> 0deg + horizontal slide out from spine
+        const hingeDeg = lerp(80, 0, clamp(unfoldClean, 0, 1));
+        const slidePx = lerp(26, 0, unfoldElastic);
+        const scaleX = lerp(0.14, 1.0, clamp(unfoldElastic, 0, 1.035));
+        const scaleY = lerp(0.90, 1.0, unfoldClean);
+
+        wingLeft.style.opacity = wingOpacity.toFixed(4);
+        wingLeft.style.transform = `translateX(${slidePx.toFixed(2)}px) rotateY(${hingeDeg.toFixed(2)}deg) scaleX(${scaleX.toFixed(4)}) scaleY(${scaleY.toFixed(4)})`;
+
+        wingRight.style.opacity = wingOpacity.toFixed(4);
+        wingRight.style.transform = `translateX(${(-slidePx).toFixed(2)}px) rotateY(${(-hingeDeg).toFixed(2)}deg) scaleX(${scaleX.toFixed(4)}) scaleY(${scaleY.toFixed(4)})`;
+
+        // Warm gold rim & atmospheric blooms synchronized with unfold
+        const rimPulse = Math.sin(clamp(unfoldRaw, 0, 1) * Math.PI) * 0.65 + easeOutCubic(norm(t, 2.50, 3.10)) * 0.34 + beat4Breath * 0.14;
+        badgeRimGlow.style.opacity = clamp(rimPulse * badgeInP, 0, 0.95).toFixed(4);
+        badgeInnerGlow.style.opacity = clamp((0.35 + unfoldClean * 0.55 + beat4Breath * 0.18) * badgeInP, 0, 1).toFixed(4);
+
+        const haloP = easeOutCubic(norm(t, 2.15, 2.90));
+        logoHalo.style.opacity = clamp(haloP * (0.68 + beat4Breath * 0.24), 0, 1).toFixed(4);
+        logoHalo.style.transform = `scale(${(lerp(0.75, 1.0, haloP) + beat4Breath * 0.04).toFixed(4)})`;
+
+        ambientJade.style.opacity = (unfoldClean * 0.92).toFixed(4);
+        ambientGold.style.opacity = (unfoldClean * 0.92).toFixed(4);
+
+        // Drafting grid & flanking scroll hairlines unfold gently
+        bgGrid.style.opacity = (easeOutCubic(norm(t, 2.05, 3.15)) * 0.85).toFixed(4);
+        const scrollLineP = easeOutQuint(norm(t, 2.26, 3.10));
+        scrollLineLeft.style.opacity = (scrollLineP * 0.85).toFixed(4);
+        scrollLineLeft.style.transform = `scaleX(${scrollLineP.toFixed(4)})`;
+        scrollLineRight.style.opacity = (scrollLineP * 0.85).toFixed(4);
+        scrollLineRight.style.transform = `scaleX(${scrollLineP.toFixed(4)})`;
+
+        // ============================================================
+        // BEAT 4 (2.90 - 4.80s): WorldScript · 我思 & 江山如话 Lockup
+        // ============================================================
+        const titleP = easeOutQuint(norm(t, 2.86, 3.42));
+        titleRow.style.opacity = titleP.toFixed(4);
+        titleRow.style.transform = `translateY(${lerp(20, 0, titleP).toFixed(2)}px)`;
+
+        const divP = easeOutCubic(norm(t, 3.04, 3.52));
+        dividerLine.style.opacity = divP.toFixed(4);
+        dividerLine.style.transform = `scaleX(${divP.toFixed(4)})`;
+
+        const cnP = easeOutQuint(norm(t, 3.14, 3.66));
+        poeticCn.style.opacity = cnP.toFixed(4);
+        poeticCn.style.transform = `translateY(${lerp(14, 0, cnP).toFixed(2)}px)`;
+
+        const kickerP = easeOutCubic(norm(t, 3.36, 3.85));
+        studioKicker.style.opacity = kickerP.toFixed(4);
+        cornerFrame.style.opacity = (kickerP * 0.9).toFixed(4);
+
+        // Render deterministic canvas FX layer
+        renderCanvas(t, unfoldRaw, flashP, titleP);
+
+        // Update interactive HUD
+        if (!isCapture) {
+          ctrlTime.textContent = `${t.toFixed(2)} / ${DURATION.toFixed(2)}s`;
+          progressFill.style.width = `${((t / DURATION) * 100).toFixed(2)}%`;
+        }
+      }
+
+      // Deterministic capture hook for Playwright
+      window.__DURATION = DURATION;
+      window.__setTime = function (t) {
+        playing = false;
+        currentT = clamp(Number(t) || 0, 0, DURATION);
+        renderAt(currentT);
+      };
+
+      // Interactive playback loop
+      let playing = !isCapture;
+      let currentT = 0;
+      let lastTs = null;
+
+      function tick(ts) {
+        if (playing) {
+          if (lastTs === null) lastTs = ts;
+          const dt = (ts - lastTs) / 1000;
+          lastTs = ts;
+          currentT += dt;
+          if (currentT > DURATION) {
+            currentT = currentT % DURATION;
+          }
+          renderAt(currentT);
+        } else {
+          lastTs = null;
+        }
+        if (!isCapture) {
+          requestAnimationFrame(tick);
+        }
+      }
+
+      btnReplay.addEventListener("click", () => {
+        currentT = 0;
+        playing = true;
+        lastTs = null;
+        btnPlayPause.textContent = "Pause";
+        renderAt(0);
+      });
+
+      btnPlayPause.addEventListener("click", () => {
+        playing = !playing;
+        lastTs = null;
+        btnPlayPause.textContent = playing ? "Pause" : "Play";
+      });
+
+      progressTrack.addEventListener("click", (e) => {
+        const rect = progressTrack.getBoundingClientRect();
+        const ratio = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+        currentT = ratio * DURATION;
+        renderAt(currentT);
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.code === "Space") {
+          e.preventDefault();
+          btnPlayPause.click();
+        } else if (e.key === "r" || e.key === "R") {
+          btnReplay.click();
+        }
+      });
+
+      renderAt(0);
+      if (!isCapture) {
+        requestAnimationFrame(tick);
+      }
+    })();
+  </script>
+</body>
+</html>

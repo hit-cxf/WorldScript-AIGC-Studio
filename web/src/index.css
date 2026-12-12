@@ -1,0 +1,522 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0f1115;
+  --color-surface: #161920;
+  --color-elevated: #1c2029;
+  --color-panel: #13161c;
+  --color-vermilion: #e04f3e;
+  --color-vermilion-hover: #ea6151;
+  --color-mudgold: #d4a853;
+  --color-mudgold-soft: #b88d3d;
+  --color-jade: #4ea88a;
+  --color-ink: #ebe6dc;
+  --color-ink-muted: #98938a;
+  --color-ink-faint: #5f5b54;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: #0f1115;
+    color: #ebe6dc;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Studio Hairline Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(235, 230, 220, 0.12);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 168, 83, 0.32);
+}
+
+/* Subtle paper grain backdrop for showcase cards */
+.studio-grain {
+  background-image: radial-gradient(rgba(212, 168, 83, 0.05) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Stacked card depth shadow */
+.stack-card-shadow {
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+    0 10px 26px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* Markdown styling inside Chat & Preview */
+.studio-markdown {
+  font-size: 0.9rem;
+  line-height: 1.72;
+  color: #e6e0d5;
+  word-break: break-word;
+}
+
+.studio-markdown p {
+  margin-bottom: 0.65rem;
+}
+
+.studio-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.studio-markdown h1,
+.studio-markdown h2,
+.studio-markdown h3,
+.studio-markdown h4 {
+  color: #f6f1e7;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.studio-markdown h1 { font-size: 1.15rem; }
+.studio-markdown h2 { font-size: 1.04rem; }
+.studio-markdown h3 { font-size: 0.95rem; }
+
+.studio-markdown ul,
+.studio-markdown ol {
+  padding-left: 1.25rem;
+  margin-bottom: 0.65rem;
+}
+
+.studio-markdown ul { list-style-type: disc; }
+.studio-markdown ol { list-style-type: decimal; }
+
+.studio-markdown li {
+  margin-bottom: 0.25rem;
+}
+
+.studio-markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.81rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  color: #f1cc82;
+}
+
+.studio-markdown pre {
+  background: #0c0e12;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.8rem 0.95rem;
+  overflow-x: auto;
+  margin: 0.65rem 0;
+}
+
+.studio-markdown pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #dfd8cc;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.studio-markdown blockquote {
+  border-left: 2px solid #d4a853;
+  padding-left: 0.8rem;
+  margin: 0.65rem 0;
+  color: #b7b0a3;
+}
+
+.studio-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.7rem 0;
+  font-size: 0.82rem;
+}
+
+.studio-markdown th,
+.studio-markdown td {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+.studio-markdown th {
+  background: rgba(255, 255, 255, 0.04);
+  color: #f0e8da;
+  font-weight: 600;
+}
+
+.studio-markdown a {
+  color: #e9a95c;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.studio-markdown-compact {
+  font-size: 0.78rem;
+  line-height: 1.62;
+}
+
+.studio-markdown-compact h1 { font-size: 0.96rem; margin-top: 0.65rem; }
+.studio-markdown-compact h2 { font-size: 0.9rem; margin-top: 0.6rem; }
+.studio-markdown-compact h3 { font-size: 0.84rem; margin-top: 0.55rem; }
+
+.studio-markdown-compact table {
+  font-size: 0.74rem;
+  margin: 0.5rem 0;
+}
+
+.studio-markdown-compact th,
+.studio-markdown-compact td {
+  padding: 0.32rem 0.45rem;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+/* ============================================================================
+   WorldScript · 我思 (<|>) Brand Logo & Word→World Cursor Motion
+   ============================================================================ */
+
+.ws-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), filter 240ms ease;
+}
+
+.ws-brand-logo .ws-logo-frame {
+  transition: stroke 260ms ease, stroke-opacity 260ms ease;
+}
+
+.ws-brand-logo .ws-wing-left,
+.ws-brand-logo .ws-wing-right {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), filter 280ms ease;
+}
+
+.ws-brand-logo .ws-cursor {
+  transform-box: view-box;
+  transform-origin: 32px 32px;
+  transition: filter 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ws-brand-logo .ws-cursor-halo {
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+/* Interactive hover: < and > wings open outward while center cursor | gleams */
+.ws-brand-logo:hover .ws-wing-left,
+.group:hover .ws-brand-logo .ws-wing-left {
+  transform: translateX(-1.8px);
+}
+
+.ws-brand-logo:hover .ws-wing-right,
+.group:hover .ws-brand-logo .ws-wing-right {
+  transform: translateX(1.8px);
+}
+
+.ws-brand-logo:hover .ws-cursor,
+.group:hover .ws-brand-logo .ws-cursor {
+  filter: drop-shadow(0 0 3.5px rgba(245, 213, 140, 0.92))
+    drop-shadow(0 0 7px rgba(224, 79, 62, 0.72));
+  transform: scaleY(1.03);
+}
+
+.ws-brand-logo:hover .ws-cursor-halo,
+.group:hover .ws-brand-logo .ws-cursor-halo {
+  opacity: 0.42;
+}
+
+.ws-brand-logo:hover .ws-logo-frame,
+.group:hover .ws-brand-logo .ws-logo-frame {
+  stroke: #f5d58c;
+  stroke-opacity: 0.28;
+}
+
+/* Intro unfold: cursor | blinks first, then < and > pop open from behind spine */
+@keyframes ws-cursor-intro-blink {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.45);
+    filter: drop-shadow(0 0 0 rgba(245, 213, 140, 0));
+  }
+  8% {
+    opacity: 1;
+    transform: scaleY(1);
+    filter: drop-shadow(0 0 5px rgba(255, 224, 150, 0.95))
+      drop-shadow(0 0 10px rgba(224, 79, 62, 0.8));
+  }
+  16% {
+    opacity: 0.14;
+    filter: drop-shadow(0 0 1px rgba(224, 79, 62, 0.2));
+  }
+  24% {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px rgba(255, 224, 150, 0.95))
+      drop-shadow(0 0 10px rgba(224, 79, 62, 0.85));
+  }
+  31% {
+    opacity: 0.22;
+  }
+  39% {
+    opacity: 1;
+    transform: scaleY(1.05);
+    filter: drop-shadow(0 0 7px rgba(255, 232, 174, 1))
+      drop-shadow(0 0 13px rgba(224, 79, 62, 0.92));
+  }
+  72% {
+    opacity: 1;
+    transform: scaleY(1.02);
+    filter: drop-shadow(0 0 4px rgba(245, 213, 140, 0.7))
+      drop-shadow(0 0 8px rgba(224, 79, 62, 0.48));
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+    filter: drop-shadow(0 0 2px rgba(245, 213, 140, 0.28));
+  }
+}
+
+@keyframes ws-wing-unfold-left {
+  0%,
+  34% {
+    opacity: 0;
+    transform: translateX(7.5px) scaleX(0.06);
+  }
+  42% {
+    opacity: 0.92;
+  }
+  76% {
+    opacity: 1;
+    transform: translateX(-1.4px) scaleX(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+@keyframes ws-wing-unfold-right {
+  0%,
+  34% {
+    opacity: 0;
+    transform: translateX(-7.5px) scaleX(0.06);
+  }
+  42% {
+    opacity: 0.92;
+  }
+  76% {
+    opacity: 1;
+    transform: translateX(1.4px) scaleX(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+.ws-brand-logo .ws-cursor-intro {
+  transform-box: view-box;
+  transform-origin: 32px 32px;
+  animation: ws-cursor-intro-blink 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ws-brand-logo .ws-wing-left-intro {
+  transform-box: view-box;
+  transform-origin: 30px 32px;
+  animation: ws-wing-unfold-left 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ws-brand-logo .ws-wing-right-intro {
+  transform-box: view-box;
+  transform-origin: 34px 32px;
+  animation: ws-wing-unfold-right 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Live Agent activity state: steady vermilion-gold cursor pulse & breathing wings */
+@keyframes ws-cursor-active-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scaleY(1.03);
+    filter: drop-shadow(0 0 4.5px rgba(255, 224, 152, 0.96))
+      drop-shadow(0 0 9px rgba(224, 79, 62, 0.88));
+  }
+  50% {
+    opacity: 0.72;
+    transform: scaleY(0.96);
+    filter: drop-shadow(0 0 2px rgba(245, 213, 140, 0.55))
+      drop-shadow(0 0 4px rgba(224, 79, 62, 0.42));
+  }
+}
+
+@keyframes ws-wing-breathe-left {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-1.6px);
+  }
+}
+
+@keyframes ws-wing-breathe-right {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(1.6px);
+  }
+}
+
+@keyframes ws-halo-active-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.16;
+  }
+}
+
+.ws-brand-logo[data-active="true"] .ws-cursor {
+  animation: ws-cursor-active-pulse 1.55s ease-in-out infinite;
+}
+
+.ws-brand-logo[data-active="true"] .ws-wing-left {
+  animation: ws-wing-breathe-left 2.1s ease-in-out infinite;
+}
+
+.ws-brand-logo[data-active="true"] .ws-wing-right {
+  animation: ws-wing-breathe-right 2.1s ease-in-out infinite;
+}
+
+.ws-brand-logo[data-active="true"] .ws-cursor-halo {
+  animation: ws-halo-active-pulse 1.55s ease-in-out infinite;
+}
+
+.ws-brand-logo[data-active="true"] .ws-logo-frame {
+  stroke: #e04f3e;
+  stroke-opacity: 0.42;
+}
+
+/* Slogan Word -> Wor[l]d living vermilion cursor 'l' */
+@keyframes ws-cursor-l-glow {
+  0%,
+  100% {
+    color: #ff6b57;
+    text-shadow:
+      0 0 8px rgba(255, 107, 87, 0.78),
+      0 0 18px rgba(224, 79, 62, 0.38);
+    opacity: 1;
+  }
+  52% {
+    color: #ff9c86;
+    text-shadow:
+      0 0 11px rgba(255, 198, 134, 0.85),
+      0 0 22px rgba(255, 107, 87, 0.52);
+    opacity: 0.86;
+  }
+}
+
+@keyframes ws-word-to-world-insert {
+  0%,
+  34% {
+    max-width: 0;
+    opacity: 0;
+    overflow: clip;
+    transform: scaleY(1.22);
+  }
+  44% {
+    max-width: 0.75ch;
+    opacity: 1;
+    overflow: clip;
+    color: #fff3d6;
+    text-shadow:
+      0 0 12px rgba(255, 224, 152, 0.98),
+      0 0 24px rgba(255, 107, 87, 0.92);
+    transform: scaleY(1.16);
+  }
+  58% {
+    max-width: 0.75ch;
+    opacity: 0.35;
+    overflow: clip;
+  }
+  72% {
+    max-width: 0.75ch;
+    opacity: 1;
+    overflow: visible;
+    color: #ff806e;
+    text-shadow:
+      0 0 12px rgba(255, 107, 87, 0.92),
+      0 0 22px rgba(224, 79, 62, 0.65);
+    transform: scaleY(1.04);
+  }
+  100% {
+    max-width: 0.75ch;
+    opacity: 1;
+    overflow: visible;
+    color: #ff6b57;
+    text-shadow:
+      0 0 8px rgba(255, 107, 87, 0.75),
+      0 0 16px rgba(224, 79, 62, 0.36);
+    transform: scaleY(1);
+  }
+}
+
+.ws-cursor-l {
+  display: inline-block;
+  color: #ff6b57;
+  font-weight: 700;
+  text-shadow:
+    0 0 8px rgba(255, 107, 87, 0.75),
+    0 0 16px rgba(224, 79, 62, 0.36);
+  animation: ws-cursor-l-glow 2.6s ease-in-out infinite;
+}
+
+.ws-cursor-l-intro {
+  overflow: clip;
+  vertical-align: baseline;
+  animation:
+    ws-word-to-world-insert 1.3s cubic-bezier(0.22, 1, 0.36, 1) both,
+    ws-cursor-l-glow 2.6s ease-in-out 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-brand-logo .ws-cursor-intro,
+  .ws-brand-logo .ws-wing-left-intro,
+  .ws-brand-logo .ws-wing-right-intro,
+  .ws-brand-logo[data-active="true"] .ws-cursor,
+  .ws-brand-logo[data-active="true"] .ws-wing-left,
+  .ws-brand-logo[data-active="true"] .ws-wing-right,
+  .ws-brand-logo[data-active="true"] .ws-cursor-halo,
+  .ws-cursor-l,
+  .ws-cursor-l-intro {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://worldscript.studio/schemas/pipeline-registry.v1.json",
+  "version": "1.0.0",
+  "studio": "WorldScript · 我思",
+  "defaultPipelineId": "papercraft-remix",
+  "pipelines": [
+    {
+      "id": "papercraft-remix",
+      "name": "立体书混剪",
+      "nameEn": "Papercraft Remix",
+      "category": "chronicle",
+      "status": "ready",
+      "version": "1.0.0",
+      "manifest": "papercraft-remix/pipeline.json",
+      "skill": "papercraft-remix/SKILL.md",
+      "schema": "papercraft-remix/blueprint.schema.json",
+      "accent": "#d4a853",
+      "badge": "3D立体书 · 混剪编年史",
+      "description": "将真实历史/人物影视切片与音乐融合进手工质感的 3D 立体书长卷世界：自动检索字幕定帧、坐标网格精裁去台标、Demucs 人声提纯、古绢宣纸/手撕纸卡装裱与 2-pass -16 LUFS 母带输出，原生支持 16:9 与 9:16 双画幅及多轮精准修改。",
+      "supportedAspects": ["16:9", "9:16", "both"],
+      "defaultAspectRatio": "16:9",
+      "estimatedTime": "8–15 分钟",
+      "estimatedCost": "¥1.5–4.0",
+      "tags": ["3D立体书", "Demucs提纯", "16:9/9:16双画幅", "精准多轮修改"],
+      "stylePresets": [
+        { "id": "song_mudgold", "label": "北宋泥金青绿长卷", "mood": "雍容明朗 · 宫廷青绿泥金 · 步步登高", "swatch": "#d4a853" },
+        { "id": "song_qinglv", "label": "宋画青绿水墨长卷", "mood": "文人山水 · 石青石绿 · 赤壁烟雨沧海", "swatch": "#3b8c7c" },
+        { "id": "tang_crimson", "label": "盛唐金碧朱丹长卷", "mood": "长安气象 · 朱丹琉璃 · 牡丹金碧", "swatch": "#c44536" },
+        { "id": "modern_stage", "label": "现代人物立体书", "mood": "温暖手撕纸卡 · 舞台光影 · 城市高原", "swatch": "#e07a5f" },
+        { "id": "editorial_warm", "label": "现代档案暖纸立体书", "mood": "克制纪实 · 暖牛皮纸卡 · 建筑感版式", "swatch": "#a98467" }
+      ],
+      "demos": [
+        {
+          "id": "demo_yanshu",
+          "title": "太平宰相 · 晏殊宋画泥金立体长卷",
+          "subtitle": "北宋太平宰相 · 四品官服换装 · 步步登高",
+          "stylePreset": "song_mudgold",
+          "duration": 179,
+          "aspect": "16:9",
+          "video16x9": "太平宰相-晏殊立体书编年史/太平宰相_晏殊_宋画泥金立体长卷_压缩版.mp4",
+          "video9x16": "太平宰相-晏殊立体书编年史/太平宰相_晏殊_宋画泥金立体长卷_竖屏9x16_压缩版.mp4",
+          "master16x9": "太平宰相-晏殊立体书编年史/太平宰相_晏殊_宋画泥金立体长卷.mp4",
+          "master9x16": "太平宰相-晏殊立体书编年史/太平宰相_晏殊_宋画泥金立体长卷_竖屏9x16.mp4",
+          "tags": ["宋画泥金", "历史人物", "双画幅", "Demucs人声提纯"]
+        },
+        {
+          "id": "demo_sudongpo",
+          "title": "苏东坡的一生 · 宋画青绿立体长卷",
+          "subtitle": "眉山 · 汴京 · 黄州赤壁 · 惠州 · 儋州",
+          "stylePreset": "song_qinglv",
+          "duration": 138,
+          "aspect": "16:9",
+          "video16x9": "苏东坡的一生-宋画青绿长卷/苏东坡的一生_宋画青绿立体长卷_压缩版.mp4",
+          "video9x16": "苏东坡的一生-宋画青绿长卷/苏东坡的一生_宋画青绿立体长卷_竖屏9x16_压缩版.mp4",
+          "master16x9": "苏东坡的一生-宋画青绿长卷/苏东坡的一生_宋画青绿立体长卷.mp4",
+          "master9x16": "苏东坡的一生-宋画青绿长卷/苏东坡的一生_宋画青绿立体长卷_竖屏9x16.mp4",
+          "tags": ["青绿山水", "东坡居士", "双画幅", "自得琴社"]
+        },
+        {
+          "id": "demo_xufeilina",
+          "title": "后会友期 · 许飞厉娜立体书编年史",
+          "subtitle": "2006 长沙超女 → 十五年失语 → 2026 高原重逢",
+          "stylePreset": "modern_stage",
+          "duration": 105,
+          "aspect": "16:9",
+          "video16x9": "后会友期-许飞厉娜编年史/后会友期_许飞厉娜立体书编年史_压缩版.mp4",
+          "video9x16": "后会友期-许飞厉娜编年史/后会友期_许飞厉娜立体书编年史_竖屏9x16_压缩版.mp4",
+          "master16x9": "后会友期-许飞厉娜编年史/后会友期_许飞厉娜立体书编年史.mp4",
+          "master9x16": "后会友期-许飞厉娜编年史/后会友期_许飞厉娜立体书编年史_竖屏9x16.mp4",
+          "tags": ["现代人物", "双人纸偶", "手撕纸卡", "双画幅"]
+        }
+      ]
+    },
+    {
+      "id": "chat-mv",
+      "name": "对话体 MV",
+      "nameEn": "Chat-MV",
+      "category": "music-comedy",
+      "status": "coming_soon",
+      "version": "0.1.0",
+      "manifest": null,
+      "skill": null,
+      "accent": "#4ca882",
+      "badge": "9:16 竖屏 · 卡点气泡唱歌",
+      "description": "将微信/iMessage/闲鱼/钉钉对话拍成节奏卡点 9:16 唱歌 MV：AI 原创人声对齐气泡、Retina 聊天 UI 渲染、梗图插入、动态运镜与广播级响度母带。",
+      "supportedAspects": ["9:16"],
+      "stylePresets": [
+        { "id": "wechat_dark", "label": "微信深色夜聊", "mood": "犀利反差 · 霓虹吐槽" },
+        { "id": "imessage_clean", "label": "iMessage 极简", "mood": "清爽气泡 · 现代节奏" }
+      ],
+      "demos": []
+    },
+    {
+      "id": "vox-archive",
+      "name": "档案风解说",
+      "nameEn": "Vox-Archive",
+      "category": "explainer",
+      "status": "coming_soon",
+      "version": "0.1.0",
+      "manifest": null,
+      "skill": null,
+      "accent": "#e04f3e",
+      "badge": "报纸拼贴 · 数据地图解说",
+      "description": "结合历史报刊剪报、荧光笔高亮、动态折线图与地图轨迹推演的深度纪实解说管线，适用于人物专题、商业史与事件复盘。",
+      "supportedAspects": ["16:9", "9:16"],
+      "stylePresets": [
+        { "id": "newsprint_amber", "label": "复古报刊琥珀", "mood": "深度调查 · 高亮剪报" }
+      ],
+      "demos": []
+    }
+  ],
+  "pluginContract": {
+    "description": "To register a new pipeline, create pipelines/<id>/pipeline.json, pipelines/<id>/SKILL.md, and pipelines/<id>/tools/* where every tool emits JSON to stdout and updates <projectDir>/media_manifest.json.",
+    "requiredFiles": ["pipeline.json", "SKILL.md", "blueprint.schema.json"],
+    "requiredToolContract": {
+      "stdout": "Single valid JSON object on the final line (or full stdout) containing { ok: boolean, ... }",
+      "manifestSync": "Every media/clip/render/qa tool updates <projectDir>/media_manifest.json grouped by sourceId with stacked clips[]"
+    }
+  }
+}

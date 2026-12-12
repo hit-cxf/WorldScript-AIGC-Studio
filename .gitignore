@@ -1,0 +1,30 @@
+# Secrets & local env (NEVER commit real API keys!)
+.env
+.env.*
+!.env.example
+
+# Local studio runtime data & generated projects
+.worldscript-data/
+.*-data/
+projects/
+*.log
+
+# Dependencies & build outputs
+node_modules/
+dist/
+server/dist/
+cli/dist/
+web/dist/
+*.tsbuildinfo
+
+# Media intermediates & large scratch videos
+*.mov
+
+# Python / OS / Editor
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

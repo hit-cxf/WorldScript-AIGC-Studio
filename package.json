@@ -1,0 +1,31 @@
+{
+  "name": "worldscript-aigc-studio",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "description": "WorldScript-AIGC-Studio（我思 · 江山如话 · The World, The Word.）— Domestic-model-first, ultra-low-cost, extensible AIGC video production studio (CLI + Web UI)",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "cli"
+  ],
+  "bin": {
+    "worldscript": "./cli/bin/worldscript.mjs"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=@worldscript-studio/server",
+    "dev:server": "npm run dev --workspace=@worldscript-studio/server",
+    "dev:web": "pnpm --dir web dev",
+    "build:server": "npm run build --workspace=@worldscript-studio/server",
+    "build:cli": "npm run build --workspace=@worldscript-studio/cli",
+    "build:web": "pnpm --dir web build",
+    "build": "npm run build:server && npm run build:cli",
+    "build:all": "npm run build:server && npm run build:cli && npm run build:web",
+    "typecheck": "npm run typecheck --workspace=@worldscript-studio/server && npm run typecheck --workspace=@worldscript-studio/cli",
+    "start": "node ./cli/bin/worldscript.mjs start",
+    "worldscript": "node ./cli/bin/worldscript.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

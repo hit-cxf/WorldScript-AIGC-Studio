@@ -1,0 +1,131 @@
+{
+  "version": "1.0",
+  "project_id": "example-yanshu-mini",
+  "title": "太 平 宰 相  ·  晏 殊",
+  "subtitle": "宋 画 泥 金 青 绿 立 体 长 卷  ·  991 — 1055",
+  "style_preset": "song_mudgold",
+  "duration": 64.0,
+  "fps": 30,
+  "seed": 1005,
+  "formats": ["16x9", "9x16"],
+  "output_basename": "太平宰相_晏殊_示例长卷",
+  "world": {
+    "bounds": { "x0": -90, "x1": 90, "z0": -48, "z1": 40 },
+    "trail": { "amp1": 1.8, "freq1": 0.05, "amp2": 0.75, "freq2": 0.095, "route_dash": true },
+    "zones": [
+      {
+        "x0": -90, "x1": -20,
+        "ground_color": "#e5dbc0",
+        "wash_colors": ["rgba(122,174,148,0.16)", "rgba(218,192,138,0.16)"],
+        "mood": "dawn_jade",
+        "mountain_style": "spring_qinglv",
+        "flora": ["bamboo", "pine", "willow", "peony", "sedge", "rock"],
+        "petal_scatter": "none",
+        "life": "spring_petals"
+      },
+      {
+        "x0": -20, "x1": 35,
+        "ground_color": "#e6e0c6",
+        "wash_colors": ["rgba(130,180,152,0.15)", "rgba(236,168,176,0.15)"],
+        "mood": "spring_blossom",
+        "mountain_style": "blossom_jade",
+        "flora": ["peach", "pear", "bamboo", "peony", "sedge", "rock"],
+        "petal_scatter": "peach",
+        "life": "spring_petals"
+      },
+      {
+        "x0": 35, "x1": 90,
+        "ground_color": "#e9d8b5",
+        "wash_colors": ["rgba(214,154,78,0.18)", "rgba(134,168,142,0.14)"],
+        "mood": "autumn_gold",
+        "mountain_style": "autumn_gold",
+        "flora": ["maple", "pine", "chrys", "rock"],
+        "petal_scatter": "autumn",
+        "life": "autumn_leaves"
+      }
+    ],
+    "water": [
+      { "kind": "canal", "x": -52, "width": 8.4, "slope": 0.16 },
+      { "kind": "pond", "x": 16, "z": 11.2, "rx": 14.0, "rz": 5.0, "lotus": true }
+    ],
+    "mountains": "auto",
+    "structures": [
+      { "id": "bridge1", "kind": "stone_bridge", "x": -52, "w": 11.2, "d": 3.8, "h": 1.2 },
+      { "id": "ter1", "kind": "terrace", "x": -28, "w": 13.0, "d": 8.4, "h": 0.9, "steps": 2, "rail_color": "#b63b2b" },
+      { "id": "ter2", "kind": "terrace", "x": 12, "w": 13.8, "d": 8.6, "h": 1.25, "steps": 3, "rail_color": "#286652" },
+      { "id": "ter3", "kind": "terrace", "x": 54, "w": 14.5, "d": 8.8, "h": 1.6, "steps": 4, "rail_color": "#d9b256" }
+    ],
+    "landmarks": [
+      { "id": "study", "kind": "palace_hall", "x": -70, "z": -6.8, "w": 7.0, "d": 4.2, "wall_h": 2.9, "roof_h": 2.0, "tiers": 1, "pillar_color": "#6e4429", "chimney": true },
+      { "id": "chongzheng", "kind": "palace_hall", "x": -28, "z_offset": -4.4, "on_structure": "ter1", "w": 8.8, "d": 4.6, "wall_h": 3.3, "roof_h": 2.2, "tiers": 2, "imperial_gold": true, "lamp": true },
+      { "id": "yingtian", "kind": "palace_hall", "x": 12, "z_offset": -4.5, "on_structure": "ter2", "w": 9.2, "d": 4.6, "wall_h": 3.3, "roof_h": 2.2, "tiers": 2, "lamp": true, "chimney": true },
+      { "id": "gaolou", "kind": "palace_hall", "x": 54, "z_offset": -4.5, "on_structure": "ter3", "w": 8.4, "d": 4.5, "wall_h": 2.95, "roof_h": 2.0, "tiers": 3, "imperial_gold": true, "lamp": true },
+      { "id": "stele", "kind": "imperial_stele", "x": 72, "z": -3.2, "scale": 1.2, "header": "御书", "title": "旧学之碑", "col_right": "大宋元献晏公神道", "col_left": "仁宗皇帝亲题赐铭", "lamp": true }
+    ],
+    "signs": [
+      { "kind": "seal_stele", "label": "linchuan", "badge": "宋", "text": "临川", "x": -62, "z": -3.2 },
+      { "kind": "seal_stele", "label": "yingtian", "badge": "宋", "text": "应天", "x": -2, "z": -3.1 },
+      { "kind": "seal_stele", "label": "gaolou", "badge": "宋", "text": "高楼", "x": 40, "z": -3.1 }
+    ],
+    "lanterns": [-64, -38, -18, 2, 22, 44, 64, 70],
+    "hero": {
+      "archetype": "song_official",
+      "stages": [
+        { "until_x": -26, "robe": "#ede6d5", "trim": "#428a6f", "sash": "#286652", "hat": "topknot", "beard": "none", "prop": "scroll", "scale": 0.92 },
+        { "until_x": 8,   "robe": "#32745d", "trim": "#f7f2e4", "sash": "#8a6230", "hat": "futou", "beard": "none", "prop": "hu_tablet", "scale": 0.98 },
+        { "until_x": 42,  "robe": "#a6382b", "trim": "#f7f2e4", "sash": "#d9b256", "hat": "futou", "beard": "mid", "prop": "scroll", "scale": 1.0 },
+        { "until_x": 999, "robe": "#4e2f5e", "trim": "#f7f2e4", "sash": "#d9b256", "hat": "futou", "beard": "white", "prop": "hu_tablet", "fish_pouch": true, "scale": 1.02 }
+      ]
+    },
+    "companions": [
+      { "id": "fan", "archetype": "song_official", "x": 16.5, "z_offset": -1.65, "on_structure": "ter2", "yaw": -0.55, "robe": "#3d6375", "hat": "futou", "beard": "mid", "prop": "scroll", "scale": 0.94 }
+    ],
+    "flora_density": 1.0,
+    "life": { "mist": true, "puffs": true, "flock": "swallows" },
+    "fold_end_sec": 58.0
+  },
+  "camera_keys": [
+    { "t": 0.0,  "hero_x": -70.0, "cam_x": -64.0, "mode": "walk" },
+    { "t": 8.0,  "hero_x": -52.0, "cam_x": -48.0, "mode": "walk" },
+    { "t": 24.0, "hero_x": -24.0, "cam_x": -22.0, "mode": "walk" },
+    { "t": 44.0, "hero_x": 16.0,  "cam_x": 18.0,  "mode": "walk" },
+    { "t": 57.5, "hero_x": 68.0,  "cam_x": 69.0,  "mode": "pause", "tower_lift": 0.9 },
+    { "t": 64.0, "hero_x": 68.5,  "cam_x": 69.0,  "mode": "pause", "tower_lift": 0.9 }
+  ],
+  "title_card": {
+    "title": "太 平 宰 相  ·  晏 殊",
+    "subtitle": "宋 画 泥 金 青 绿 立 体 长 卷  ·  991 — 1055",
+    "seal": "晏元献印",
+    "start": 0.6,
+    "end": 5.5
+  },
+  "chapters": [
+    { "id": "ch1", "title": "壹 · 神 童 赐 第", "subtitle": "1005 · 临川少年至汴京崇政殿", "seal": "神童赐第", "theme": "jade", "start": 5.6, "end": 8.0 },
+    { "id": "ch2", "title": "贰 · 兴 学 育 才", "subtitle": "1027 · 应天书院桃李满天下", "seal": "兴学育才", "theme": "blossom", "start": 25.0, "end": 28.5 },
+    { "id": "ch3", "title": "叁 · 独 上 高 楼", "subtitle": "1043—1055 · 望尽天涯旧学碑", "seal": "旧学之碑", "theme": "autumn", "start": 45.0, "end": 48.5 }
+  ],
+  "ending_card": {
+    "quote": "昨夜西风凋碧树，独上高楼，望尽天涯路。",
+    "title": "太 平 宰 相  ·  一 代 词 宗",
+    "subtitle": "临川 · 崇政殿 · 应天书院 · 旧学之碑   |   991 — 1055",
+    "seal": "晏元献印",
+    "start": 58.2,
+    "end": 63.4
+  },
+  "audio": {
+    "bgm_path": "media/raw/bgm_main.wav",
+    "bgm_parts": [
+      { "start_sec": 5.0, "duration": 36.0 },
+      { "start_sec": 120.0, "duration": 32.0 }
+    ],
+    "crossfade_sec": 4.0,
+    "bgm_gain": 0.48,
+    "duck_ratio": 0.48,
+    "foley_gain": 0.34,
+    "voice_base_gain": 0.64,
+    "fade_in_sec": 0.35,
+    "fade_out_sec": 3.5,
+    "target_lufs": -16.0
+  },
+  "inserts": []
+}

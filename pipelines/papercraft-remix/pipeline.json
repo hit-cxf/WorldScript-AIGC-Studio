@@ -1,0 +1,113 @@
+{
+  "id": "papercraft-remix",
+  "name": "立体书混剪",
+  "nameEn": "Papercraft Remix",
+  "version": "1.0.0",
+  "skillFile": "SKILL.md",
+  "blueprintSchema": "blueprint.schema.json",
+  "worldDir": "world",
+  "toolsDir": "tools",
+  "runtime": {
+    "playwrightPython": "python3",
+    "demucsPython": "python3",
+    "ffmpeg": "ffmpeg",
+    "ffprobe": "ffprobe",
+    "ytdlp": "yt-dlp"
+  },
+  "stateMachine": [
+    {
+      "step": 1,
+      "id": "scout",
+      "title": "素材勘察与字幕定帧",
+      "tools": ["media_scout.py"],
+      "outputs": ["media/raw/*", "media_manifest.json"]
+    },
+    {
+      "step": 2,
+      "id": "blueprint",
+      "title": "编写声明式蓝图 blueprint.json",
+      "tools": ["make_assets.py", "render_3d.py"],
+      "outputs": ["blueprint.json", "media/frames/test_card.jpg", "media/frames/t_*.jpg"]
+    },
+    {
+      "step": 3,
+      "id": "audio_prep",
+      "title": "Demucs 人声提纯与 2D 装裱生成",
+      "tools": ["purify_voices.py", "make_assets.py"],
+      "outputs": ["media/styled_clips/*_voice_pure.wav", "media/assets/*.png", "media/assets_9x16/*.png"]
+    },
+    {
+      "step": 4,
+      "id": "render_3d",
+      "title": "渲染 3D 立体书长卷底片与纸艺拟音",
+      "tools": ["render_3d.py", "synth_foley.py"],
+      "outputs": ["media/base_scroll_1080p.mp4", "media/base_scroll_9x16.mp4", "media/sound_events.json", "media/audio/paper_foley.wav"]
+    },
+    {
+      "step": 5,
+      "id": "compose",
+      "title": "片段风格化、-16 LUFS 母带混音与成片合成",
+      "tools": ["compose_film.py"],
+      "outputs": ["*_Master.mp4", "*_Compressed.mp4"]
+    },
+    {
+      "step": 6,
+      "id": "qa",
+      "title": "成片抽帧网格与分段试听质检",
+      "tools": ["qa_inspect.py"],
+      "outputs": ["media/qa/contact_sheet.jpg", "media/qa/audition_*.mp3", "media/qa/qa_report.json"]
+    }
+  ],
+  "tools": [
+    {
+      "name": "media_scout",
+      "script": "tools/media_scout.py",
+      "python": "playwrightPython",
+      "description": "Search YouTube/Bilibili via yt-dlp, inspect metadata/chapters/timestamped transcripts, grab fast remote timestamped contact sheets (scan) for subtitle-less CCTV videos, download targeted HLS sections (--download-sections), measure BGM leading/trailing silence, and extract 100px cyan coordinate-grid raw frames for pixel-exact watermark-free crop/delogo boxes.",
+      "actions": ["search", "inspect", "scan", "download", "silence", "grid"]
+    },
+    {
+      "name": "purify_voices",
+      "script": "tools/purify_voices.py",
+      "python": "demucsPython",
+      "description": "Run Meta Demucs (htdemucs on Apple Silicon MPS) with +-1.0s context padding + warm broadcast EQ + exact sync trim for all or selected (--only cid1,cid2) clips in blueprint.json."
+    },
+    {
+      "name": "make_assets",
+      "script": "tools/make_assets.py",
+      "python": "playwrightPython",
+      "description": "Generate 16:9 and/or 9:16 silk brocade handscrolls / hanging scrolls or hand-torn editorial cardstock mounts, rollers, cinnabar seals, safe-margin calligraphy, chapter tags, and opening/ending titles directly from blueprint.json."
+    },
+    {
+      "name": "render_3d",
+      "script": "tools/render_3d.py",
+      "python": "playwrightPython",
+      "description": "Render the declarative 3D papercraft world from blueprint.json via Headless Chrome WebGL (--test, --stills, --fast-draft, or full 1080p@30fps 16:9 / native 9:16) and save sound_events.json + dollClips check."
+    },
+    {
+      "name": "synth_foley",
+      "script": "tools/synth_foley.py",
+      "python": "playwrightPython",
+      "description": "Synthesize sparse silky paper-fold foley from sound_events.json, strictly muted inside all voice insert windows."
+    },
+    {
+      "name": "compose_film",
+      "script": "tools/compose_film.py",
+      "python": "playwrightPython",
+      "description": "Stylize clips onto mounts (with selective --only-clips caching), sculpt 2-part seamless BGM + smooth -6dB voice ducking + 2-pass linear -16 LUFS loudnorm, and composite 16:9 and/or 9:16 Master + Compressed MP4."
+    },
+    {
+      "name": "qa_inspect",
+      "script": "tools/qa_inspect.py",
+      "python": "playwrightPython",
+      "description": "Extract full-timeline QA contact sheet + per-insert high-res keyframes + 4 audio audition MP3 segments + ffprobe & loudness telemetry JSON."
+    }
+  ],
+  "surgicalEditPlaybook": {
+    "change_clip_crop_or_trim": ["media_scout.py grid (if needed)", "purify_voices.py --only <cid> (if trim changed)", "compose_film.py --only-clips <cid> --audio (if trim changed)"],
+    "change_caption_or_seal": ["make_assets.py --only <cid>", "compose_film.py --only-clips <cid> --reuse-audio"],
+    "change_title_or_chapter_tag": ["make_assets.py --titles-only", "compose_film.py --reuse-clips --reuse-audio"],
+    "change_bgm_or_voice_gain": ["compose_film.py --reuse-clips --rebuild-audio"],
+    "change_3d_world_or_camera": ["render_3d.py --stills (verify) -> render_3d.py", "synth_foley.py", "compose_film.py --reuse-clips --rebuild-audio"]
+  }
+}
