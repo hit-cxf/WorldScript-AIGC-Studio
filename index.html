@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorldScript · The world, the word — Online Demo Theater</title>
+  <meta name="description" content="WorldScript-AIGC-Studio (我思) Online Demo Theater — Stream all 7 full-length 1080p AIGC studio demos inline with zero file download." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta name="theme-color" content="#0f1115" />
+  <style>
+    :root {
+      --obsidian: #0f1115;
+      --obsidian-deep: #090b0e;
+      --surface: #161920;
+      --elevated: #1c2029;
+      --panel: #13161c;
+      --vermilion: #e04f3e;
+      --vermilion-soft: rgba(224, 79, 62, 0.16);
+      --mudgold: #d4a853;
+      --mudgold-bright: #f5d88b;
+      --mudgold-soft: rgba(212, 168, 83, 0.16);
+      --jade: #4ea88a;
+      --jade-bright: #72cbb0;
+      --jade-soft: rgba(78, 168, 138, 0.16);
+      --ink: #ebe6dc;
+      --ink-muted: #98938a;
+      --ink-faint: #67635b;
+      --border: rgba(235, 230, 220, 0.08);
+      --border-strong: rgba(235, 230, 220, 0.16);
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--obsidian);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--obsidian);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -12%, rgba(212, 168, 83, 0.10), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 15% 15%, rgba(78, 168, 138, 0.06), transparent 55%),
+        radial-gradient(ellipse 50% 35% at 88% 10%, rgba(224, 79, 62, 0.05), transparent 55%),
+        radial-gradient(rgba(212, 168, 83, 0.045) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(235, 230, 220, 0.14); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 168, 83, 0.36); }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      background: rgba(15, 17, 21, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: var(--ink);
+    }
+
+    .brand-title .dot {
+      color: var(--mudgold);
+      opacity: 0.7;
+    }
+
+    .brand-tagline {
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    .brand-tagline .hl-l {
+      display: inline-block;
+      color: var(--mudgold-bright);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 0 2px;
+      margin: 0 1px;
+      background: rgba(212, 168, 83, 0.14);
+      border: 1px solid rgba(212, 168, 83, 0.32);
+      border-radius: 4px;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-faint);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--ink);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, rgba(212, 168, 83, 0.24), rgba(78, 168, 138, 0.18));
+      color: var(--mudgold-bright);
+      box-shadow: inset 0 0 0 1px rgba(212, 168, 83, 0.35);
+    }
+
+    .repo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: all 0.18s ease;
+    }
+
+    .repo-btn:hover {
+      background: var(--elevated);
+      border-color: rgba(212, 168, 83, 0.45);
+      color: var(--mudgold-bright);
+      transform: translateY(-1px);
+    }
+
+    .repo-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 26px 24px 72px;
+    }
+
+    /* Cinema Player Stage */
+    .cinema-stage {
+      position: relative;
+      background: linear-gradient(180deg, rgba(22, 25, 32, 0.96), rgba(15, 17, 21, 0.98));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow:
+        0 28px 70px -24px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      margin-bottom: 44px;
+    }
+
+    .stage-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(11, 13, 17, 0.72);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .stage-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+    }
+
+    .badge-papercraft {
+      background: var(--jade-soft);
+      color: var(--jade-bright);
+      border-color: rgba(78, 168, 138, 0.34);
+    }
+
+    .badge-qwen {
+      background: var(--vermilion-soft);
+      color: #ff8e7f;
+      border-color: rgba(224, 79, 62, 0.36);
+    }
+
+    .badge-extensible {
+      background: var(--mudgold-soft);
+      color: var(--mudgold-bright);
+      border-color: rgba(212, 168, 83, 0.36);
+    }
+
+    .badge-neutral {
+      background: rgba(235, 230, 220, 0.06);
+      color: var(--ink-muted);
+      border-color: var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .stream-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      background: rgba(78, 168, 138, 0.08);
+      border: 1px solid rgba(78, 168, 138, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .stream-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--jade);
+      box-shadow: 0 0 8px rgba(78, 168, 138, 0.8);
+      animation: pulse-dot 2.4s infinite ease-in-out;
+    }
+
+    .stream-dot.loading {
+      background: var(--mudgold);
+      box-shadow: 0 0 8px rgba(212, 168, 83, 0.8);
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    /* Viewport Frame */
+    .viewport-shell {
+      position: relative;
+      width: 100%;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(212, 168, 83, 0.08), transparent 62%),
+        radial-gradient(circle at 20% 80%, rgba(78, 168, 138, 0.06), transparent 55%),
+        #07090c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: padding 0.25s ease;
+    }
+
+    .viewport-shell.aspect-landscape {
+      padding: 0;
+    }
+
+    .viewport-shell.aspect-portrait {
+      padding: 28px 20px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(212, 168, 83, 0.14), rgba(78, 168, 138, 0.06) 42%, #07090c 72%);
+    }
+
+    .player-frame {
+      position: relative;
+      width: 100%;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .viewport-shell.aspect-landscape .player-frame {
+      max-width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 68vh;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .viewport-shell.aspect-portrait .player-frame {
+      width: min(352px, 82vw);
+      aspect-ratio: 9 / 16;
+      max-height: 70vh;
+      padding: 10px;
+      border-radius: 36px;
+      background: linear-gradient(155deg, #2b303c, #12151c 48%, #090b0f);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .phone-notch {
+      display: none;
+      width: 68px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .viewport-shell.aspect-portrait .phone-notch {
+      display: block;
+    }
+
+    .player-video-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      flex: 1;
+      overflow: hidden;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .viewport-shell.aspect-portrait .player-video-wrap {
+      border-radius: 26px;
+    }
+
+    video#player {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #000;
+      outline: none;
+    }
+
+    /* Stage Info Footer */
+    .stage-info {
+      padding: 20px 24px 22px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+    }
+
+    .stage-meta {
+      flex: 1 1 460px;
+      min-width: 0;
+    }
+
+    .stage-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .stage-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .stage-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--mudgold);
+      opacity: 0.85;
+    }
+
+    .stage-subtitle {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .stage-specs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .spec-chip {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(235, 230, 220, 0.055);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+
+    .spec-chip.highlight {
+      color: var(--mudgold-bright);
+      background: rgba(212, 168, 83, 0.11);
+      border-color: rgba(212, 168, 83, 0.28);
+    }
+
+    .stage-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-self: center;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #252b37;
+      border-color: rgba(212, 168, 83, 0.45);
+      color: var(--mudgold-bright);
+      transform: translateY(-1px);
+    }
+
+    .ctrl-btn:active {
+      transform: translateY(0);
+    }
+
+    .ctrl-btn.copied {
+      border-color: rgba(78, 168, 138, 0.6);
+      color: var(--jade-bright);
+      background: rgba(78, 168, 138, 0.14);
+    }
+
+    /* Section Headers & Showcase Rows */
+    .showcase-section {
+      margin-bottom: 42px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .section-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--mudgold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+      max-width: 680px;
+    }
+
+    /* Grids matching Web Studio Home Page Layout */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner { padding: 10px 14px; }
+      .container { padding: 18px 14px 56px; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .stage-info { padding: 16px; }
+      .stage-title { font-size: 20px; }
+      .repo-btn span { display: none; }
+    }
+
+    /* Demo Card */
+    .demo-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, var(--surface), var(--panel));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .demo-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 168, 83, 0.42);
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(212, 168, 83, 0.16);
+    }
+
+    .demo-card.active {
+      border-color: var(--mudgold);
+      box-shadow:
+        0 20px 44px -18px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(212, 168, 83, 0.55),
+        0 0 28px -8px rgba(212, 168, 83, 0.28);
+    }
+
+    .card-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0a0c10;
+      overflow: hidden;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .demo-card:hover .card-thumb img {
+      transform: scale(1.03);
+    }
+
+    .thumb-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 12, 16, 0.12) 0%, rgba(10, 12, 16, 0) 45%, rgba(10, 12, 16, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    .play-fab {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.92);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(15, 17, 21, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(245, 216, 139, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--mudgold-bright);
+      opacity: 0.88;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .demo-card:hover .play-fab {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.04);
+      background: rgba(212, 168, 83, 0.92);
+      color: #0f1115;
+    }
+
+    .demo-card.active .play-fab {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .thumb-top-left {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .now-playing-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(212, 168, 83, 0.92);
+      color: #0f1115;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .demo-card.active .now-playing-pill {
+      display: inline-flex;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 10px;
+    }
+
+    .eq-bars i {
+      display: block;
+      width: 2px;
+      background: #0f1115;
+      border-radius: 1px;
+      animation: eq 0.9s infinite ease-in-out alternate;
+    }
+
+    .eq-bars i:nth-child(1) { height: 5px; animation-delay: 0s; }
+    .eq-bars i:nth-child(2) { height: 10px; animation-delay: 0.22s; }
+    .eq-bars i:nth-child(3) { height: 7px; animation-delay: 0.44s; }
+
+    @keyframes eq {
+      from { transform: scaleY(0.35); }
+      to { transform: scaleY(1); }
+    }
+
+    .thumb-duration {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(10, 12, 16, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .thumb-aspect {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(10, 12, 16, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      z-index: 2;
+    }
+
+    .card-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .card-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .card-tags {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(235, 230, 220, 0.05);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+
+    .card-tag.accent-gold {
+      color: var(--mudgold-bright);
+      background: rgba(212, 168, 83, 0.10);
+      border-color: rgba(212, 168, 83, 0.25);
+    }
+
+    .card-tag.accent-red {
+      color: #ff9c8f;
+      background: rgba(224, 79, 62, 0.12);
+      border-color: rgba(224, 79, 62, 0.28);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 20px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--ink-faint);
+    }
+
+    .footer a {
+      color: var(--ink-muted);
+      transition: color 0.16s ease;
+    }
+
+    .footer a:hover {
+      color: var(--mudgold-bright);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Animated SVG Logo Keyframes */
+    .ws-wing-left { transform-origin: 32px 32px; animation: ws-unfold-left 4.5s infinite; }
+    .ws-wing-right { transform-origin: 32px 32px; animation: ws-unfold-right 4.5s infinite; }
+    .ws-cursor-bar { transform-origin: 32px 32px; animation: ws-cursor-life 4.5s infinite; }
+    .ws-aura { transform-origin: 32px 32px; animation: ws-aura-breath 4.5s infinite; }
+    @keyframes ws-unfold-left {
+      0%, 15% { opacity: 0; transform: translateX(8px) scaleX(0.08) scaleY(0.92); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      19% { opacity: 1; }
+      35% { opacity: 1; transform: translateX(-0.7px) scaleX(1.03) scaleY(1); animation-timing-function: ease-out; }
+      40%, 85% { opacity: 1; transform: translateX(0) scaleX(1) scaleY(1); animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1); }
+      95%, 100% { opacity: 0; transform: translateX(8px) scaleX(0.08) scaleY(0.92); }
+    }
+    @keyframes ws-unfold-right {
+      0%, 15% { opacity: 0; transform: translateX(-8px) scaleX(0.08) scaleY(0.92); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      19% { opacity: 1; }
+      35% { opacity: 1; transform: translateX(0.7px) scaleX(1.03) scaleY(1); animation-timing-function: ease-out; }
+      40%, 85% { opacity: 1; transform: translateX(0) scaleX(1) scaleY(1); animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1); }
+      95%, 100% { opacity: 0; transform: translateX(-8px) scaleX(0.08) scaleY(0.92); }
+    }
+    @keyframes ws-cursor-life {
+      0%, 4.5% { opacity: 1; transform: scaleY(1); }
+      5.5%, 9.5% { opacity: 0.14; transform: scaleY(0.96); }
+      10.5%, 22% { opacity: 1; transform: scaleY(1.03); }
+      40%, 85% { opacity: 1; transform: scaleY(1); }
+      96%, 100% { opacity: 1; transform: scaleY(1); }
+    }
+    @keyframes ws-aura-breath {
+      0%, 13%, 96%, 100% { opacity: 0.25; transform: scale(0.75); }
+      28%, 62% { opacity: 0.92; transform: scale(1.06); }
+      42%, 84% { opacity: 0.62; transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ws-wing-left, .ws-wing-right, .ws-cursor-bar, .ws-aura { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" id="brandHomeLink">
+        <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="WorldScript Logo">
+          <defs>
+            <linearGradient id="wsa-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1b2029"/>
+              <stop offset="55%" stop-color="#13171f"/>
+              <stop offset="100%" stop-color="#0b0e13"/>
+            </linearGradient>
+            <linearGradient id="wsa-rim" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7"/>
+              <stop offset="48%" stop-color="#f5d58c" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#e04f3e" stop-opacity="0.55"/>
+            </linearGradient>
+            <radialGradient id="wsa-glow" cx="32" cy="32" r="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f5d58c" stop-opacity="0.28"/>
+              <stop offset="48%" stop-color="#e04f3e" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="#0d1015" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="wsa-left" x1="12" y1="18" x2="29" y2="46" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#72cbb0"/>
+              <stop offset="50%" stop-color="#4ea88d"/>
+              <stop offset="100%" stop-color="#286b5c"/>
+            </linearGradient>
+            <linearGradient id="wsa-right" x1="35" y1="18" x2="52" y2="46" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f5d88b"/>
+              <stop offset="52%" stop-color="#dfb158"/>
+              <stop offset="100%" stop-color="#c4862f"/>
+            </linearGradient>
+            <linearGradient id="wsa-cursor" x1="32" y1="10" x2="32" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="52%" stop-color="#f5d58c"/>
+              <stop offset="100%" stop-color="#e04f3e"/>
+            </linearGradient>
+            <clipPath id="wsa-clip-left"><rect x="2" y="2" width="30" height="60"/></clipPath>
+            <clipPath id="wsa-clip-right"><rect x="32" y="2" width="30" height="60"/></clipPath>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#wsa-bg)"/>
+          <rect class="ws-aura" x="4" y="4" width="56" height="56" rx="14" fill="url(#wsa-glow)"/>
+          <rect x="2" y="2" width="60" height="60" rx="15" stroke="url(#wsa-rim)" stroke-width="1.4" stroke-opacity="0.32"/>
+          <g clip-path="url(#wsa-clip-left)">
+            <path class="ws-wing-left" d="M28.8 18.8 L12.4 32 L28.8 45.2 L28.8 38 L21.35 32 L28.8 26 Z" fill="url(#wsa-left)"/>
+          </g>
+          <g clip-path="url(#wsa-clip-right)">
+            <path class="ws-wing-right" d="M35.2 18.8 L51.6 32 L35.2 45.2 L35.2 38 L42.65 32 L35.2 26 Z" fill="url(#wsa-right)"/>
+          </g>
+          <g class="ws-cursor-bar">
+            <rect x="30.2" y="10.5" width="3.6" height="43" rx="1.8" fill="url(#wsa-cursor)"/>
+          </g>
+        </svg>
+        <div class="brand-text">
+          <div class="brand-title">
+            <span>WorldScript</span>
+            <span class="dot">·</span>
+            <span class="brand-tagline">The wor<span class="hl-l">l</span>d, the word</span>
+          </div>
+          <div class="brand-sub" id="brandSub">我思 · 江山如话 · 完整版 1080p 成片在线影院（零下载流式直播）</div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" id="btnLangZh" data-lang="zh">中文</button>
+          <button type="button" class="lang-btn" id="btnLangEn" data-lang="en">EN</button>
+        </div>
+        <a class="repo-btn" href="https://github.com/hit-cxf/WorldScript-AIGC-Studio" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span id="repoBtnText">返回 GitHub 仓库</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Active Cinema Player Stage -->
+    <section class="cinema-stage" id="cinemaStage" aria-label="Cinema Player">
+      <div class="stage-top-bar">
+        <div class="stage-badges">
+          <span class="badge badge-papercraft" id="stagePipelineBadge">立体书混剪 · Papercraft Remix</span>
+          <span class="badge badge-neutral" id="stageAspectBadge">16:9 · 1080p</span>
+          <span class="badge badge-neutral" id="stageDurationBadge">02:59</span>
+        </div>
+        <div class="stream-pill" id="streamStatusPill">
+          <span class="stream-dot loading" id="streamDot"></span>
+          <span id="streamStatusText">流式在线播放 · 无需下载</span>
+        </div>
+      </div>
+
+      <div class="viewport-shell aspect-landscape" id="viewportShell">
+        <div class="player-frame" id="playerFrame">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="player-video-wrap">
+            <video id="player" controls playsinline preload="metadata"></video>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-info">
+        <div class="stage-meta">
+          <div class="stage-title-row">
+            <h1 class="stage-title" id="stageTitle">《太平宰相 · 晏殊》</h1>
+            <span class="stage-index" id="stageIndex">03 / 07</span>
+          </div>
+          <p class="stage-subtitle" id="stageSubtitle">北宋太平宰相 · 四品官服换装 · 步步登高</p>
+          <div class="stage-specs" id="stageSpecs"></div>
+        </div>
+
+        <div class="stage-controls">
+          <button type="button" class="ctrl-btn" id="btnPrev" aria-label="Previous demo">
+            <span>←</span>
+            <span id="btnPrevLabel">上一支</span>
+          </button>
+          <button type="button" class="ctrl-btn" id="btnNext" aria-label="Next demo">
+            <span id="btnNextLabel">下一支</span>
+            <span>→</span>
+          </button>
+          <button type="button" class="ctrl-btn" id="btnCopy" aria-label="Copy share link">
+            <span id="btnCopyLabel">复制直达链接</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 1: Papercraft Remix (3 Columns) -->
+    <section class="showcase-section" id="section-papercraft">
+      <div class="section-head">
+        <div class="section-title-group">
+          <div class="section-kicker" id="kicker1">ROW 01 · FLAGSHIP PIPELINE · READY</div>
+          <h2 class="section-title" id="heading1">立体书混剪 · Papercraft Remix</h2>
+          <p class="section-desc" id="desc1">手工质感 3D 立体书长卷 × 真实人物/历史影视切片 · Demucs 无痕人声提纯 · 16:9 / 9:16 双画幅母带</p>
+        </div>
+      </div>
+      <div class="grid-3" id="grid-papercraft"></div>
+    </section>
+
+    <!-- Row 2: Qwen4-Max Autonomous Benchmark (2 Columns) -->
+    <section class="showcase-section" id="section-qwen">
+      <div class="section-head">
+        <div class="section-title-group">
+          <div class="section-kicker" id="kicker2">ROW 02 · DOMESTIC LLM BENCHMARK · SUB-$1</div>
+          <h2 class="section-title" id="heading2">国产 qwen4-max 实测成片</h2>
+          <p class="section-desc" id="desc2">阿里云百炼国产模型全家桶全自主端到端实测（qwen4-max + qwen4-35b-a3b + qwen3.5-omni-plus），单片低至 ¥6.69（$0.93）</p>
+        </div>
+      </div>
+      <div class="grid-2" id="grid-qwen"></div>
+    </section>
+
+    <!-- Row 3: Extensible Pipelines (2 Columns) -->
+    <section class="showcase-section" id="section-extensible">
+      <div class="section-head">
+        <div class="section-title-group">
+          <div class="section-kicker" id="kicker3">ROW 03 · PLUGIN ECOSYSTEM · COMING SOON</div>
+          <h2 class="section-title" id="heading3">拓展管线 · Extensible Pipelines</h2>
+          <p class="section-desc" id="desc3">通过声明式插件注册表（pipelines/registry.json）无缝拓展多品类 AIGC 视频生产管线</p>
+        </div>
+      </div>
+      <div class="grid-2" id="grid-extensible"></div>
+    </section>
+
+    <footer class="footer">
+      <div id="footerNote">WorldScript-AIGC-Studio（我思）· Apache-2.0 · 所有 1080p MP4 通过 HTML5 流式直播，支持进度条任意拖拽且不触发下载</div>
+      <div class="footer-links">
+        <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio" target="_blank" rel="noopener noreferrer" id="footerRepo">GitHub 仓库</a>
+        <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/blob/main/docs/QWEN4_MAX_BENCHMARK.md" target="_blank" rel="noopener noreferrer" id="footerBench">Qwen4-Max 基准报告</a>
+        <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/tag/demos-v1.0" target="_blank" rel="noopener noreferrer" id="footerRelease">Demos v1.0 Release</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const RELEASE_BASE = "https://github.com/hit-cxf/WorldScript-AIGC-Studio/releases/download/demos-v1.0/";
+    const THUMB_BASE = "https://raw.githubusercontent.com/hit-cxf/WorldScript-AIGC-Studio/main/brand/demos/";
+
+    const DEMOS = [
+      {
+        id: "xufeilina",
+        row: "papercraft",
+        badgeClass: "badge-papercraft",
+        aspect: "16:9",
+        duration: "01:45",
+        videoUrl: RELEASE_BASE + "demo_papercraft_xufeilina_16x9.mp4",
+        thumbUrl: THUMB_BASE + "preview_xufeilina.gif",
+        zh: {
+          pipeline: "立体书混剪 · Papercraft Remix",
+          title: "《后会友期 · 许飞厉娜》",
+          subtitle: "2006 长沙超女 → 十五年失语 → 2026 高原重逢 · 现代手撕纸卡双人纸偶",
+          specs: ["现代手撕纸卡", "双人纸偶", "16:9 / 9:16 双画幅", "-16 LUFS 母带"]
+        },
+        en: {
+          pipeline: "Papercraft Remix · Flagship",
+          title: "Until We Meet Again · Xu Fei & Li Na",
+          subtitle: "2006 Changsha Stage → 15 Years Apart → 2026 Plateau Reunion · Torn Cardstock Duo Paper Dolls",
+          specs: ["Torn Cardstock", "Duo Paper Dolls", "16:9 / 9:16 Dual", "-16 LUFS Master"]
+        }
+      },
+      {
+        id: "sudongpo",
+        row: "papercraft",
+        badgeClass: "badge-papercraft",
+        aspect: "16:9",
+        duration: "02:18",
+        videoUrl: RELEASE_BASE + "demo_papercraft_sudongpo_16x9.mp4",
+        thumbUrl: THUMB_BASE + "preview_sudongpo.gif",
+        zh: {
+          pipeline: "立体书混剪 · Papercraft Remix",
+          title: "《苏东坡的一生》",
+          subtitle: "眉山 · 汴京 · 黄州赤壁 · 惠州 · 儋州 · 宋画青绿山水文人长卷",
+          specs: ["宋画青绿山水", "文人长卷", "16:9 / 9:16 双画幅", "Demucs 人声提纯"]
+        },
+        en: {
+          pipeline: "Papercraft Remix · Flagship",
+          title: "The Life of Su Dongpo",
+          subtitle: "Meishan · Bianjing · Red Cliffs · Huizhou · Danzhou · Song Blue-Green Scholar Scroll",
+          specs: ["Song Blue-Green", "Scholar Scroll", "16:9 / 9:16 Dual", "Demucs Vocals"]
+        }
+      },
+      {
+        id: "yanshu",
+        row: "papercraft",
+        badgeClass: "badge-papercraft",
+        aspect: "16:9",
+        duration: "02:59",
+        videoUrl: RELEASE_BASE + "demo_papercraft_yanshu_16x9.mp4",
+        thumbUrl: THUMB_BASE + "preview_yanshu.gif",
+        zh: {
+          pipeline: "立体书混剪 · Papercraft Remix",
+          title: "《太平宰相 · 晏殊》",
+          subtitle: "北宋太平宰相 · 四品官服换装 · 步步登高 · 宋画泥金宫廷长卷",
+          specs: ["北宋泥金青绿", "四品官服换装", "16:9 / 9:16 双画幅", "博物馆级参考标准"]
+        },
+        en: {
+          pipeline: "Papercraft Remix · Flagship",
+          title: "Chancellor of Peace · Yan Shu",
+          subtitle: "Northern Song Grand Chancellor · 4-Rank Robe Progression · Mud-Gold Imperial Scroll",
+          specs: ["Song Mud-Gold", "4-Rank Robes", "16:9 / 9:16 Dual", "Museum-Grade Reference"]
+        }
+      },
+      {
+        id: "fanzhongyan",
+        row: "qwen",
+        badgeClass: "badge-qwen",
+        aspect: "16:9",
+        duration: "01:32",
+        videoUrl: RELEASE_BASE + "demo_qwen4max_fanzhongyan_16x9.mp4",
+        thumbUrl: THUMB_BASE + "preview_qwen_fanzhongyan.gif",
+        zh: {
+          pipeline: "国产 qwen4-max 实测 · Run 1b",
+          title: "《千古仁臣 · 范仲淹》",
+          subtitle: "应天苦读 → 塞下守边 → 岳阳先忧 · 4 段真实 CCTV 朗诵夹页 · 零台标零重字",
+          specs: ["¥9.17 ($1.27)", "耗时 58m11s", "定向精修 3m40s · ¥2.54", "-16.12 LUFS"],
+          highlightSpecIdx: 0
+        },
+        en: {
+          pipeline: "Qwen4-Max Benchmark · Run 1b",
+          title: "Fan Zhongyan · Benevolent Statesman",
+          subtitle: "Yingtian Academy → Frontier Citadel → Yueyang Tower · 4 CCTV Clips · Zero Logos/Subs",
+          specs: ["¥9.17 ($1.27)", "58m11s Wall-Clock", "Surgical Edit: 3m40s · ¥2.54", "-16.12 LUFS"],
+          highlightSpecIdx: 0
+        }
+      },
+      {
+        id: "ouyangxiu",
+        row: "qwen",
+        badgeClass: "badge-qwen",
+        aspect: "16:9",
+        duration: "01:12",
+        videoUrl: RELEASE_BASE + "demo_qwen4max_ouyangxiu_16x9.mp4",
+        thumbUrl: THUMB_BASE + "preview_qwen_ouyangxiu.gif",
+        zh: {
+          pipeline: "国产 qwen4-max 实测 · Run 2 优化版",
+          title: "《醉翁千古 · 欧阳修》",
+          subtitle: "文坛初立 → 醉翁山水 → 嘉祐识才 · 自主换曲《空山鸟语》· 单次 3D 渲染零返工",
+          specs: ["28m27s · ¥6.69 ($0.93)", "提速 2.05×", "缓存命中 87.1%", "-16.23 LUFS"],
+          highlightSpecIdx: 0
+        },
+        en: {
+          pipeline: "Qwen4-Max Benchmark · Run 2 Optimized",
+          title: "Ouyang Xiu · The Old Drunkard's Pavilion",
+          subtitle: "Autonomous BGM Curation · Single-Pass 3D Render · Zero Doll Collisions · Zero Logos",
+          specs: ["28m27s · ¥6.69 ($0.93)", "2.05× Faster", "87.1% Cache Hit", "-16.23 LUFS"],
+          highlightSpecIdx: 0
+        }
+      },
+      {
+        id: "chatmv",
+        row: "extensible",
+        badgeClass: "badge-extensible",
+        aspect: "9:16",
+        duration: "02:04",
+        videoUrl: RELEASE_BASE + "demo_chatmv_midnight_9x16.mp4",
+        thumbUrl: THUMB_BASE + "preview_chatmv_midnight.gif",
+        zh: {
+          pipeline: "拓展管线 · 对话体 MV (Chat-MV)",
+          title: "《甲方凌晨两点 · 我要五彩斑斓的黑》",
+          subtitle: "AI 原创人声-聊天气泡毫秒级对齐 · Retina 微信夜聊 UI · 热梗贴纸与动态运镜",
+          specs: ["9:16 竖屏", "微信夜聊 · 卡点气泡唱歌", "即将接入"]
+        },
+        en: {
+          pipeline: "Extensible Pipeline · Chat-MV",
+          title: "Client at 2 AM: \"Give Me Colorful Black\"",
+          subtitle: "Millisecond Vocal-to-Bubble Alignment · Retina WeChat UI · Curated Memes & Kinetic Camera",
+          specs: ["9:16 Vertical", "Beat-Synced Singing Chat UI", "Coming Soon"]
+        }
+      },
+      {
+        id: "vox",
+        row: "extensible",
+        badgeClass: "badge-extensible",
+        aspect: "16:9",
+        duration: "02:24",
+        videoUrl: RELEASE_BASE + "demo_vox_hsr_16x9.mp4",
+        thumbUrl: THUMB_BASE + "preview_vox_hsr.gif",
+        zh: {
+          pipeline: "拓展管线 · 档案风解说 (Vox-Archive)",
+          title: "《中英高铁推演 · 中国高铁 vs 英国 HS2》",
+          subtitle: "历史报刊剪报拼贴 · 荧光笔高亮标注 · 中英高铁双线时间轴与 1:1 真实比例地图推演",
+          specs: ["16:9 横屏", "复古报刊剪报 · 数据地图推演", "即将接入"]
+        },
+        en: {
+          pipeline: "Extensible Pipeline · Vox-Archive",
+          title: "China High-Speed Rail vs. UK HS2 Timeline",
+          subtitle: "Vintage Newspaper Clippings · Highlighter Overlays · Dual-Network 1:1 True-Scale Map Evolution",
+          specs: ["16:9 Landscape", "Vintage Print · Data Map Explainer", "Coming Soon"]
+        }
+      }
+    ];
+
+    const I18N = {
+      zh: {
+        pageTitle: "WorldScript · The world, the word — 在线成片影院",
+        brandSub: "我思 · 江山如话 · 完整版 1080p 成片在线影院（零下载流式直播）",
+        repoBtn: "返回 GitHub 仓库",
+        prev: "上一支",
+        next: "下一支",
+        copy: "复制直达链接",
+        copied: "已复制链接 ✓",
+        nowPlaying: "正在播放",
+        streamLoading: "正在缓冲 1080p 流媒体…",
+        streamReady: (w, h) => `${w}×${h} · 流式直播就绪（零下载）`,
+        streamIdle: "流式在线播放 · 无需下载",
+        streamError: "视频加载失败，请稍后重试",
+        kicker1: "ROW 01 · 旗舰管线 · 已就绪",
+        heading1: "立体书混剪 · Papercraft Remix",
+        desc1: "手工质感 3D 立体书长卷 × 真实人物/历史影视切片 · Demucs 无痕人声提纯 · 16:9 / 9:16 双画幅母带",
+        kicker2: "ROW 02 · 国产大模型全自主实测 · 低至 ¥6.69",
+        heading2: "国产 qwen4-max 实测成片",
+        desc2: "阿里云百炼国产模型全家桶全自主端到端实测（qwen4-max + qwen4-35b-a3b + qwen3.5-omni-plus），单片低至 ¥6.69（$0.93）",
+        kicker3: "ROW 03 · 声明式插件生态 · 即将接入",
+        heading3: "拓展管线 · Extensible Pipelines",
+        desc3: "通过声明式插件注册表（pipelines/registry.json）无缝拓展多品类 AIGC 视频生产管线",
+        footerNote: "WorldScript-AIGC-Studio（我思）· Apache-2.0 · 所有 1080p MP4 通过 HTML5 原生流式直播，支持进度条任意拖拽且绝不触发文件下载",
+        footerRepo: "GitHub 仓库",
+        footerBench: "Qwen4-Max 基准报告",
+        footerRelease: "Demos v1.0 Release",
+        aspectPortrait: "9:16 竖屏 · 1080×1920",
+        aspectLandscape: "16:9 横屏 · 1920×1080"
+      },
+      en: {
+        pageTitle: "WorldScript · The world, the word — Online Demo Theater",
+        brandSub: "Full-Length 1080p Studio Showcase · Native HTML5 Inline Streaming (Zero Download)",
+        repoBtn: "Back to GitHub Repo",
+        prev: "Prev",
+        next: "Next",
+        copy: "Copy Deep Link",
+        copied: "Link Copied ✓",
+        nowPlaying: "NOW PLAYING",
+        streamLoading: "Buffering 1080p HD stream…",
+        streamReady: (w, h) => `${w}×${h} · Inline Stream Ready (No Download)`,
+        streamIdle: "Inline HD Stream · Zero Download",
+        streamError: "Stream error — please retry",
+        kicker1: "ROW 01 · FLAGSHIP PIPELINE · READY",
+        heading1: "Papercraft Remix · 立体书混剪",
+        desc1: "Handcrafted 3D Three.js pop-up book worlds × real biographical/historical footage · Demucs MPS vocal isolation · 16:9 + 9:16",
+        kicker2: "ROW 02 · DOMESTIC MODEL BENCHMARK · SUB-$1",
+        heading2: "Domestic Qwen4-Max Autonomous Outputs",
+        desc2: "End-to-end autonomous runs on Alibaba DashScope (qwen4-max + qwen4-35b-a3b + qwen3.5-omni-plus) down to $0.93 (¥6.69) per 1080p film",
+        kicker3: "ROW 03 · PLUGIN ECOSYSTEM · COMING SOON",
+        heading3: "Extensible Pipelines · 拓展管线",
+        desc3: "Scale cleanly to new AIGC video genres via declarative plugin registry (pipelines/registry.json)",
+        footerNote: "WorldScript-AIGC-Studio · Apache-2.0 · All 7 full-length 1080p MP4s stream inline via HTML5 Range playback with zero file downloads",
+        footerRepo: "GitHub Repository",
+        footerBench: "Qwen4-Max Benchmark",
+        footerRelease: "Demos v1.0 Release",
+        aspectPortrait: "9:16 Vertical · 1080×1920",
+        aspectLandscape: "16:9 Landscape · 1920×1080"
+      }
+    };
+
+    const player = document.getElementById("player");
+    const viewportShell = document.getElementById("viewportShell");
+    const stagePipelineBadge = document.getElementById("stagePipelineBadge");
+    const stageAspectBadge = document.getElementById("stageAspectBadge");
+    const stageDurationBadge = document.getElementById("stageDurationBadge");
+    const stageTitle = document.getElementById("stageTitle");
+    const stageIndex = document.getElementById("stageIndex");
+    const stageSubtitle = document.getElementById("stageSubtitle");
+    const stageSpecs = document.getElementById("stageSpecs");
+    const streamDot = document.getElementById("streamDot");
+    const streamStatusText = document.getElementById("streamStatusText");
+
+    let currentLang = detectInitialLang();
+    let activeDemoId = resolveInitialDemoId();
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get("lang") || "").toLowerCase();
+      if (q === "en" || q === "zh") return q;
+      try {
+        const saved = localStorage.getItem("ws-theater-lang");
+        if (saved === "en" || saved === "zh") return saved;
+      } catch (_) {}
+      return "zh";
+    }
+
+    function findDemoById(id) {
+      if (!id) return null;
+      const clean = id.trim().toLowerCase();
+      return DEMOS.find((d) => d.id === clean) || null;
+    }
+
+    function resolveInitialDemoId() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = findDemoById(params.get("demo"));
+      if (fromQuery) return fromQuery.id;
+      const fromHash = findDemoById((window.location.hash || "").replace(/^#/, ""));
+      if (fromHash) return fromHash.id;
+      return DEMOS[0].id;
+    }
+
+    function setStreamIndicator(state, customText) {
+      const t = I18N[currentLang];
+      if (state === "ready") {
+        streamDot.classList.remove("loading");
+        streamStatusText.textContent = customText || t.streamIdle;
+      } else if (state === "loading") {
+        streamDot.classList.add("loading");
+        streamStatusText.textContent = customText || t.streamLoading;
+      } else {
+        streamDot.classList.add("loading");
+        streamStatusText.textContent = customText || t.streamError;
+      }
+    }
+
+    function updateUrl(demoId, push) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("demo", demoId);
+      if (currentLang === "en") {
+        url.searchParams.set("lang", "en");
+      } else {
+        url.searchParams.delete("lang");
+      }
+      url.hash = "";
+      try {
+        if (push) {
+          window.history.pushState({ demoId }, "", url.toString());
+        } else {
+          window.history.replaceState({ demoId }, "", url.toString());
+        }
+      } catch (_) {}
+    }
+
+    function renderStageMeta(demo) {
+      const t = I18N[currentLang];
+      const copy = demo[currentLang];
+      const idx = DEMOS.findIndex((d) => d.id === demo.id);
+
+      stagePipelineBadge.className = "badge " + demo.badgeClass;
+      stagePipelineBadge.textContent = copy.pipeline;
+      stageAspectBadge.textContent = demo.aspect === "9:16" ? t.aspectPortrait : t.aspectLandscape;
+      stageDurationBadge.textContent = demo.duration;
+
+      stageTitle.textContent = copy.title;
+      stageIndex.textContent = `0${idx + 1} / 0${DEMOS.length}`;
+      stageSubtitle.textContent = copy.subtitle;
+
+      stageSpecs.innerHTML = "";
+      copy.specs.forEach((spec, i) => {
+        const span = document.createElement("span");
+        span.className = "spec-chip" + (copy.highlightSpecIdx === i ? " highlight" : "");
+        span.textContent = spec;
+        stageSpecs.appendChild(span);
+      });
+
+      document.title = `${copy.title} — WorldScript`;
+    }
+
+    function selectDemo(demoId, { autoplay = false, scroll = false, pushUrl = false } = {}) {
+      const demo = findDemoById(demoId) || DEMOS[0];
+      const changed = player.dataset.demoId !== demo.id;
+      activeDemoId = demo.id;
+
+      // Update viewport aspect ratio (centered phone frame for 9:16 chatmv)
+      if (demo.aspect === "9:16") {
+        viewportShell.classList.remove("aspect-landscape");
+        viewportShell.classList.add("aspect-portrait");
+      } else {
+        viewportShell.classList.remove("aspect-portrait");
+        viewportShell.classList.add("aspect-landscape");
+      }
+
+      renderStageMeta(demo);
+
+      if (changed) {
+        setStreamIndicator("loading");
+        player.pause();
+        player.dataset.demoId = demo.id;
+        if (demo.aspect === "9:16") {
+          player.removeAttribute("poster");
+        } else {
+          player.poster = demo.thumbUrl;
+        }
+        player.src = demo.videoUrl;
+        player.load();
+      }
+
+      if (autoplay) {
+        const playPromise = player.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+      }
+
+      updateActiveCardStyles();
+      updateUrl(demo.id, pushUrl);
+
+      if (scroll) {
+        document.getElementById("cinemaStage").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function updateActiveCardStyles() {
+      document.querySelectorAll(".demo-card").forEach((card) => {
+        const isActive = card.dataset.demoId === activeDemoId;
+        card.classList.toggle("active", isActive);
+        card.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+    }
+
+    function buildCard(demo) {
+      const t = I18N[currentLang];
+      const copy = demo[currentLang];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "demo-card" + (demo.aspect === "9:16" ? " portrait-card" : "") + (demo.id === activeDemoId ? " active" : "");
+      btn.dataset.demoId = demo.id;
+      btn.setAttribute("aria-pressed", demo.id === activeDemoId ? "true" : "false");
+
+      const tagsHtml = copy.specs.slice(0, 3).map((s, i) => {
+        let cls = "card-tag";
+        if (demo.row === "qwen" && i === 0) cls += " accent-red";
+        else if (demo.row === "extensible" && i === 0) cls += " accent-gold";
+        return `<span class="${cls}">${escapeHtml(s)}</span>`;
+      }).join("");
+
+      btn.innerHTML = `
+        <div class="card-thumb">
+          <img src="${demo.thumbUrl}" alt="${escapeHtml(copy.title)}" loading="lazy" />
+          <div class="thumb-scrim"></div>
+          <div class="thumb-top-left">
+            <span class="now-playing-pill">
+              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>${escapeHtml(t.nowPlaying)}</span>
+            </span>
+          </div>
+          <div class="play-fab" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+          </div>
+          <span class="thumb-aspect">${demo.aspect}</span>
+          <span class="thumb-duration">${demo.duration}</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">${escapeHtml(copy.title)}</h3>
+          <p class="card-sub">${escapeHtml(copy.subtitle)}</p>
+          <div class="card-tags">${tagsHtml}</div>
+        </div>
+      `;
+
+      btn.addEventListener("click", () => {
+        selectDemo(demo.id, { autoplay: true, scroll: true, pushUrl: true });
+      });
+
+      return btn;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderGrids() {
+      const containers = {
+        papercraft: document.getElementById("grid-papercraft"),
+        qwen: document.getElementById("grid-qwen"),
+        extensible: document.getElementById("grid-extensible")
+      };
+      Object.values(containers).forEach((el) => { el.innerHTML = ""; });
+      DEMOS.forEach((demo) => {
+        containers[demo.row].appendChild(buildCard(demo));
+      });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === "en" ? "en" : "zh";
+      document.documentElement.lang = currentLang === "en" ? "en" : "zh-CN";
+      try { localStorage.setItem("ws-theater-lang", currentLang); } catch (_) {}
+
+      const t = I18N[currentLang];
+      document.getElementById("btnLangZh").classList.toggle("active", currentLang === "zh");
+      document.getElementById("btnLangEn").classList.toggle("active", currentLang === "en");
+
+      document.getElementById("brandSub").textContent = t.brandSub;
+      document.getElementById("repoBtnText").textContent = t.repoBtn;
+      document.getElementById("btnPrevLabel").textContent = t.prev;
+      document.getElementById("btnNextLabel").textContent = t.next;
+      document.getElementById("btnCopyLabel").textContent = t.copy;
+
+      document.getElementById("kicker1").textContent = t.kicker1;
+      document.getElementById("heading1").textContent = t.heading1;
+      document.getElementById("desc1").textContent = t.desc1;
+
+      document.getElementById("kicker2").textContent = t.kicker2;
+      document.getElementById("heading2").textContent = t.heading2;
+      document.getElementById("desc2").textContent = t.desc2;
+
+      document.getElementById("kicker3").textContent = t.kicker3;
+      document.getElementById("heading3").textContent = t.heading3;
+      document.getElementById("desc3").textContent = t.desc3;
+
+      document.getElementById("footerNote").textContent = t.footerNote;
+      document.getElementById("footerRepo").textContent = t.footerRepo;
+      document.getElementById("footerBench").textContent = t.footerBench;
+      document.getElementById("footerRelease").textContent = t.footerRelease;
+
+      const activeDemo = findDemoById(activeDemoId) || DEMOS[0];
+      renderStageMeta(activeDemo);
+      renderGrids();
+
+      if (player.readyState >= 1 && player.videoWidth > 0) {
+        setStreamIndicator("ready", t.streamReady(player.videoWidth, player.videoHeight));
+      } else {
+        setStreamIndicator("ready", t.streamIdle);
+      }
+
+      updateUrl(activeDemoId, false);
+    }
+
+    // Video telemetry listeners
+    player.addEventListener("loadedmetadata", () => {
+      const t = I18N[currentLang];
+      if (player.videoWidth > 0) {
+        setStreamIndicator("ready", t.streamReady(player.videoWidth, player.videoHeight));
+      }
+    });
+
+    player.addEventListener("canplay", () => {
+      const t = I18N[currentLang];
+      if (player.videoWidth > 0) {
+        setStreamIndicator("ready", t.streamReady(player.videoWidth, player.videoHeight));
+      }
+    });
+
+    player.addEventListener("error", () => {
+      setStreamIndicator("error");
+    });
+
+    // Prev / Next / Copy
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      const idx = DEMOS.findIndex((d) => d.id === activeDemoId);
+      const prev = DEMOS[(idx - 1 + DEMOS.length) % DEMOS.length];
+      selectDemo(prev.id, { autoplay: true, scroll: false, pushUrl: true });
+    });
+
+    document.getElementById("btnNext").addEventListener("click", () => {
+      const idx = DEMOS.findIndex((d) => d.id === activeDemoId);
+      const next = DEMOS[(idx + 1) % DEMOS.length];
+      selectDemo(next.id, { autoplay: true, scroll: false, pushUrl: true });
+    });
+
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      const shareUrl = `${window.location.origin}${window.location.pathname}?demo=${activeDemoId}`;
+      const btn = document.getElementById("btnCopy");
+      const label = document.getElementById("btnCopyLabel");
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+      } catch (_) {
+        const tmp = document.createElement("input");
+        tmp.value = shareUrl;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+      }
+      btn.classList.add("copied");
+      label.textContent = I18N[currentLang].copied;
+      setTimeout(() => {
+        btn.classList.remove("copied");
+        label.textContent = I18N[currentLang].copy;
+      }, 1800);
+    });
+
+    // Language switchers
+    document.getElementById("btnLangZh").addEventListener("click", () => applyLanguage("zh"));
+    document.getElementById("btnLangEn").addEventListener("click", () => applyLanguage("en"));
+
+    // Deep-link hash / history changes
+    window.addEventListener("hashchange", () => {
+      const fromHash = findDemoById((window.location.hash || "").replace(/^#/, ""));
+      if (fromHash && fromHash.id !== activeDemoId) {
+        selectDemo(fromHash.id, { autoplay: false, scroll: true, pushUrl: false });
+      }
+    });
+
+    window.addEventListener("popstate", () => {
+      const target = resolveInitialDemoId();
+      if (target !== activeDemoId) {
+        selectDemo(target, { autoplay: false, scroll: false, pushUrl: false });
+      }
+    });
+
+    // Boot
+    applyLanguage(currentLang);
+    selectDemo(activeDemoId, { autoplay: false, scroll: false, pushUrl: false });
+  </script>
+</body>
+</html>
