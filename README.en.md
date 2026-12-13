@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="./README.md">简体中文</a> &nbsp;|&nbsp; <strong>English</strong>
+  <a href="./README.md"><strong>简体中文</strong></a> &nbsp;|&nbsp; <strong>English</strong> &nbsp;|&nbsp; <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/"><strong>▶ Online Demo Theater</strong></a> &nbsp;|&nbsp; <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/discussions"><strong>💬 Discussions</strong></a>
 </p>
 
 <p align="center">
@@ -338,6 +338,19 @@ flowchart TB
 - [**`docs/HARNESS_ARCHITECTURE.md`**](docs/HARNESS_ARCHITECTURE.md) — Agent harness selection, live DashScope `qwen4-max` verification, multi-provider compatibility matrix, and toolset design
 - [**`docs/API_CONTRACT.md`**](docs/API_CONTRACT.md) — Locked HTTP REST + SSE + HTTP 206 Range streaming + `media_manifest.json` contract
 - [**`docs/QWEN4_MAX_BENCHMARK.md`**](docs/QWEN4_MAX_BENCHMARK.md) — Full `qwen4-max` + `qwen4-35b-a3b` + `qwen3.5-omni-plus` autonomous benchmark & multi-turn surgical edit telemetry
+
+---
+
+## 🗺️ Roadmap & Community
+
+- [x] **Flagship `papercraft-remix` Pipeline**: Declarative Three.js 3D pop-up book engine + Demucs vocal isolation + native 16:9 & 9:16 + `-16 LUFS` mastering
+- [x] **Domestic-Model Harness Optimization**: `qwen4-max` + `qwen4-35b-a3b` + `qwen3.5-omni-plus` verified at 28m27s / $0.93 per 1080p dual-aspect film
+- [x] **Web Studio UI + `worldscript` CLI**: Streaming CoT workbench, subagent inspector, stacked media library & timeline annotation surgical edits
+- [ ] **Open-Source `chat-mv` Pipeline**: Automated 9:16 vertical beat-synced singing chat-UI music videos
+- [ ] **Open-Source `vox-archive` Pipeline**: Vintage newspaper clippings, highlighter overlays & 1:1 scale geographic map explainers
+- [ ] **One-Click Docker Image**: Pre-bundled Headless Chrome WebGL + FFmpeg + Demucs runtime
+
+> ⭐ If you find WorldScript inspiring, please consider giving it a **Star** — and join [**GitHub Discussions**](https://github.com/hit-cxf/WorldScript-AIGC-Studio/discussions) to share your generated films or vote on which pipeline we should open-source next!
 
 ---
 

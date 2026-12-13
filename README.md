@@ -6,11 +6,12 @@
 
 <p align="center">
   <strong>WorldScript-AIGC-Studio（我思）· 江山如话</strong><br/>
-  <sub>国产大模型优先 · 单片低至 ¥6.69（$0.93）· 插件化多智能体 AIGC 视频创作工作室（Web Studio UI + <code>worldscript</code> CLI）</sub>
+  <sub>国产大模型优先 · 单片低至 ¥6.69（$0.93）· 插件化多智能体 AIGC 视频创作工作室（Web Studio UI + <code>worldscript</code> CLI）</sub><br/>
+  <sub><em>Open-source multi-agent AIGC video studio — produce 1080p 3D papercraft films for $0.93 with Qwen4-Max, DeepSeek, Kimi &amp; more.</em></sub>
 </p>
 
 <p align="center">
-  <strong>简体中文</strong> &nbsp;|&nbsp; <a href="./README.en.md">English</a>
+  <strong>简体中文</strong> &nbsp;|&nbsp; <a href="./README.en.md"><strong>English</strong></a> &nbsp;|&nbsp; <a href="https://hit-cxf.github.io/WorldScript-AIGC-Studio/"><strong>▶ 在线影院 Demo Theater</strong></a> &nbsp;|&nbsp; <a href="https://github.com/hit-cxf/WorldScript-AIGC-Studio/discussions"><strong>💬 社区讨论 Discussions</strong></a>
 </p>
 
 <p align="center">
@@ -338,6 +339,19 @@ flowchart TB
 - [**`docs/HARNESS_ARCHITECTURE.md`**](docs/HARNESS_ARCHITECTURE.md) — Agent Harness 选型、阿里云百炼 `qwen4-max` 实测能力矩阵、多厂商兼容层与工具集架构
 - [**`docs/API_CONTRACT.md`**](docs/API_CONTRACT.md) — 锁定版 HTTP REST + SSE 事件流 + HTTP 206 视频流式传输与 `media_manifest.json` 契约规范
 - [**`docs/QWEN4_MAX_BENCHMARK.md`**](docs/QWEN4_MAX_BENCHMARK.md) — `qwen4-max` + `qwen4-35b-a3b` + `qwen3.5-omni-plus` 端到端全自主实测与定向精修遥测报告
+
+---
+
+## 🗺️ 路线图与社区共建 · Roadmap
+
+- [x] **旗舰管线 `papercraft-remix`**：声明式 Three.js 3D 立体书引擎 + Demucs 人声提纯 + 16:9 / 9:16 双画幅 + `-16 LUFS` 母带
+- [x] **国产模型 Harness 深度优化**：`qwen4-max` + `qwen4-35b-a3b` + `qwen3.5-omni-plus` 实测单片 28m27s / ¥6.69（$0.93）
+- [x] **Web Studio + `worldscript` CLI 双入口**：流式思维链、子智能体面板、堆叠媒体库与时间轴批注定向精修
+- [ ] **开源接入 `chat-mv` 管线**：9:16 竖屏卡点唱歌对话框 MV 全自动生产
+- [ ] **开源接入 `vox-archive` 管线**：复古报刊剪报与真实比例地理数据地图解说
+- [ ] **Docker / 一键环境部署**：内置 Chrome WebGL + FFmpeg + Demucs 开箱即用镜像
+
+> ⭐ 如果这个方向对你有启发，欢迎点一个 **Star** 支持；也可以前往 [**GitHub Discussions**](https://github.com/hit-cxf/WorldScript-AIGC-Studio/discussions) 晒出你的成片，或投票决定我们下一条优先开源的创作管线！
 
 ---
 
